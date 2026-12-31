@@ -7,11 +7,11 @@
   location: Phoenix, AZ (Remote)
   dates: Summer 2027
   incoming: true
-  short: I’ll support the MIS team’s work on using sensor data to improve resource efficiency in copper mining.
+  short: I’ll support the MIS team’s work on resource efficiency in copper mining.
   points:
-    - Test hypotheses with **sensor data** about how operating conditions affect resource use.
-    - Support **ensemble and deep learning models**.
-    - Visualize results using cloud tools such as **Microsoft Azure**.
+    - Analyze **sensor data** from copper mines.
+    - Test **machine learning models**.
+    - Visualize results in **Microsoft Azure**.
   aliases: [freeport, freeport mcmoran, fcx, mcmoran, incoming internship, upcoming internship, next internship, copper mining, mining internship, mis internship, freeport internship]
 
 - id: instructional-assistant

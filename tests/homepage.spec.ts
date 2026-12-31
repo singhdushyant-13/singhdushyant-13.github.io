@@ -57,8 +57,9 @@ test('the homepage links directly to the expected Freeport duties', async ({page
   await expect(job).toBeInViewport();
   await expect(job).toContainText('Incoming');
   await expect(job).toContainText('Expected responsibilities');
-  await expect(job).toContainText('sensor data');
-  await expect(job).toContainText('such as Microsoft Azure');
+  await expect(job).toContainText('Analyze sensor data from copper mines');
+  await expect(job).toContainText('Test machine learning models');
+  await expect(job).toContainText('Visualize results in Microsoft Azure');
   await expect(job).not.toContainText('%');
 });
 

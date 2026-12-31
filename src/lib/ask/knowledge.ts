@@ -86,7 +86,7 @@ export function buildKnowledge(content: Content): Knowledge {
         where: { id: `${j.id}:where`, text: `${j.organization}, ${j.location}.`, links: [link] },
         ...(j.incoming ? {
           results: { id: `${j.id}:results`, text: `${upcoming} The internship hasn't started yet, so I have no results to report.`, links: [link] },
-          tools: { id: `${j.id}:tools`, text: `${upcoming} The posting mentions these methods, but the specific tools will depend on my assignment.`, points: j.points.map(plain), links: [link] },
+          tools: { id: `${j.id}:tools`, text: `${upcoming} This is the work I expect to do, and the details will depend on my assignment:`, points: j.points.map(plain), links: [link] },
           status: { id: `${j.id}:status`, text: upcoming, links: [link] },
         } : {}),
         ...(!j.incoming && j.tools.length ? { tools: { id: `${j.id}:tools`, text: `In this role (${org}) I worked with ${list(j.tools)}.`, links: [link] } } : {}),

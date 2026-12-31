@@ -77,7 +77,7 @@ test('Azure is described as expected work, never as finished work', () => {
   for (const q of ['Have you used Azure?', 'do you know microsoft azure', 'have you used AWS and Azure', 'cloud experience', 'Will you use Azure at Freeport?']) {
     const { answer } = ask(q);
     const said = [answer.text, ...(answer.points ?? [])].filter((t) => /azure/i.test(t)).join(' ');
-    assert.match(said, /expected|posting mentions|such as/i, q);
+    assert.match(`${answer.text} ${said}`, /expect/i, q);
     assert.doesNotMatch(said, /used in|used it in|certified|proficient|on my résumé/i, q);
   }
   assert.deepEqual(knowledge.skills.find((s) => s.name === 'Microsoft Azure')!.used, []);
@@ -103,9 +103,9 @@ test('remembers what a follow-up question is about', () => {
 test('the incoming internship describes the posting separately from achieved results', () => {
   const r = ask('What will you do at Freeport-McMoRan?');
   assert.match(r.answer.text, /summer 2027/i);
-  assert.match(r.answer.points!.join(' '), /sensor data/i);
+  assert.match(r.answer.points!.join(' '), /sensor data from copper mines.*machine learning models.*Microsoft Azure/i);
   assert.match(ask('What results did you achieve there?', r.context).answer.text, /hasn.t started/);
-  assert.match(ask('What tools will you use there?', r.context).answer.text, /posting/);
+  assert.match(ask('What tools will you use there?', r.context).answer.text, /expect to do/);
   assert.equal(knowledge.skills.some(s => s.used.some(job => job.includes('(MIS)'))), false);
   assert.ok(!knowledge.facts.some(f => f.entity === 'freeport'));
 });
