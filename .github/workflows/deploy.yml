@@ -1,0 +1,38 @@
+# Builds and publishes the site to GitHub Pages every time you push to the main branch.
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+# Each job gets only what it needs. Building can read the code but can't publish.
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check
+      - run: npm run test:ask
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: dist }
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

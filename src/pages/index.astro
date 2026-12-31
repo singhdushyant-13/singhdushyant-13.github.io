@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import About from '../components/About.astro';
+import Ask from '../components/Ask.astro';
+import Certifications from '../components/Certifications.astro';
+import Contact from '../components/Contact.astro';
+import EmailOptions from '../components/EmailOptions.astro';
+import Counters from '../components/Counters.astro';
+import Events from '../components/Events.astro';
+import Experience from '../components/Experience.astro';
+import Hero from '../components/Hero.astro';
+import Lightbox from '../components/Lightbox.astro';
+import Projects from '../components/Projects.astro';
+import Research from '../components/Research.astro';
+import Resume from '../components/Resume.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Skills from '../components/Skills.astro';
+import { content, showEvents } from '../lib/content';
+---
+<Layout>
+  <a class="skip" href="#projects">Skip to content</a>
+  <Sidebar />
+  <main>
+    <Hero />
+    <Projects />
+    <Research />
+    <About />
+    <Counters />
+    <Experience />
+    <Resume />
+    <Skills />
+    <Certifications />
+    {showEvents && <Events />}
+    <Contact />
+  </main>
+  <footer class="page-footer">© {new Date().getFullYear()} {content.site.name}</footer>
+  <Ask />
+  <EmailOptions />
+  <Lightbox />
+</Layout>
+<script>import '../scripts/main';</script>

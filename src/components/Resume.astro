@@ -1,0 +1,71 @@
+---
+import { content } from '../lib/content';
+import Icon from './Icon.astro';
+const { site, timeline } = content;
+const kinds = [['All', 'All'], ['work', 'Work'], ['education', 'Education'], ['research', 'Research']];
+---
+<section class="section tint" id="resume" aria-labelledby="resume-title">
+  <div class="wrap">
+    <h2 class="title" id="resume-title">Résumé</h2>
+    <div class="actions">
+      <a class="btn" href={`/${site.resumeFile}`} target="_blank" rel="noopener"><Icon name="bx:file" />View résumé (PDF)</a>
+      <a class="btn ghost" href={`/${site.resumeFile}`} download><Icon name="bx:download" />Download</a>
+    </div>
+    <div class="bar">
+      <div class="tabs" role="group" aria-label="Filter timeline" data-filters="timeline">
+        {kinds.map(([id, label], i) => <button type="button" data-filter={id} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+      </div>
+      <button class="all" type="button" data-expand aria-pressed="false">Expand all</button>
+    </div>
+    <p class="sr-only" role="status" data-filter-status></p>
+    <ol data-filter-list data-timeline>
+      {timeline.map((t, i) => (
+        <li data-kind={t.type} class:list={[{ open: i === 0 }]}>
+          <button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`time-${i}`}>
+            <span class="date">{t.date}</span><span class="what">{t.title}</span><Icon name="bx:chevron-down" />
+          </button>
+          <div class="panel" id={`time-${i}`}><div><p>{t.text}{t.link && <Fragment>{' '}<a href={t.link} aria-label={`See details for ${t.title}`}>See details</a></Fragment>}</p></div></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  @media(max-width:460px) {
+    .actions a { padding-inline:11px; flex:1 0 auto; font-size:14px; min-height:45px; gap:7px; }
+    .tabs { gap:3px; }
+    .tabs button { padding-inline:9px; font-size:13px; }
+    .bar { padding-left:6px; }
+    .all { padding-inline:9px; }
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 44px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; margin: 0 0 20px -14px; }
+  .all { min-height: 44px; padding: 8px 14px; font-size: 14px; font-weight: 600; color: var(--accent-ink); }
+  .all:hover { text-decoration: underline; text-underline-offset: 3px; }
+  ol { margin-left: 8px; }
+  li { position: relative; padding-left: 32px; }
+  li::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--accent-ink); }
+  li:first-child::after { top: 27px; }
+  li:last-child::after { bottom: auto; height: 27px; }
+  li::before { content: ""; position: absolute; z-index: 1; left: -7px; top: 19px; width: 16px; height: 16px; border: 2px solid var(--accent-ink); border-radius: 50%; background: #fff; transition: background 0.3s; }
+  li.open::before { background: var(--accent); }
+  li > button { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; align-items: center; width: 100%; min-height: 54px; padding: 12px 6px 12px 0; text-align: left; }
+  .date { grid-column: 1; font-size: 14px; font-weight: 600; color: var(--accent-ink); }
+  .what { grid-column: 1; font-family: var(--heading); font-size: 17.5px; font-weight: 650; line-height: 1.4; color: var(--navy); font-feature-settings: "lnum"; }
+  li > button :global(.icon) { grid-column: 2; grid-row: 1 / span 2; font-size: 24px; color: #7d8ba0; transition: transform 0.35s var(--ease), color 0.2s; }
+  li > button:hover :global(.icon) { color: var(--accent-ink); }
+  li.open > button :global(.icon) { transform: rotate(180deg); }
+  .panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.4s var(--ease), visibility 0s 0.4s; }
+  li.open .panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.4s var(--ease); }
+  .panel > div { overflow: hidden; }
+  .panel p { max-width: 70ch; padding: 0 0 18px; }
+  .panel a { white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+  :global(html:not(.js)) .panel { grid-template-rows: 1fr; visibility: visible; }
+  @media (min-width: 800px) {
+    li > button { grid-template-columns: 170px 1fr auto; }
+    .date { grid-column: 1; } .what { grid-column: 2; }
+    li > button :global(.icon) { grid-column: 3; grid-row: 1; }
+    .panel p { padding-left: 186px; max-width: calc(70ch + 186px); }
+  }
+</style>

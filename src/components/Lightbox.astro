@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+---
+<dialog class="light" aria-label="Photo viewer" data-light>
+  <button class="close" type="button" aria-label="Close" data-close><Icon name="bx:x" /></button>
+  <button class="nav prev" type="button" aria-label="Previous" data-light-prev><Icon name="bx:chevron-left" /></button>
+  <figure><img alt="" data-light-img /><figcaption data-light-text></figcaption></figure>
+  <button class="nav next" type="button" aria-label="Next" data-light-next><Icon name="bx:chevron-right" /></button>
+</dialog>
+<style>
+  .light { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; background: transparent; color: #fff; }
+  figure { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; height: 100%; padding: 64px 16px 24px; }
+  img { max-width: min(1200px, 100%); max-height: calc(100% - 44px); object-fit: contain; }
+  figcaption { text-align: center; }
+  .close, .nav { position: absolute; z-index: 1; }
+  .close { top: 12px; right: 14px; }
+  .nav { top: 50%; display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; margin-top: -25px; border-radius: 50%; background: rgba(5, 13, 24, 0.6); font-size: 30px; }
+  .close:hover, .nav:hover { background: var(--accent-ink); }
+  .prev { left: 12px; } .next { right: 12px; }
+  @media (min-width: 900px) { figure { padding-inline: 90px; } }
+</style>

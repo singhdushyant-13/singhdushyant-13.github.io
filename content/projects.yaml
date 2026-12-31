@@ -1,0 +1,119 @@
+# Projects, in the order they appear.
+#
+# To add one, copy a whole block, change the text, and give it a new id.
+# category  = the filter it sits under. A new category creates a new filter button.
+# question, contribution, decision, evidence = the four lines shown on the homepage.
+#             Keep each to one sentence, and only write evidence you can point to.
+# cover     = the words on the illustrated cover. A project with screenshots shows those instead.
+# MRM-Bench is research, so it lives in research.yaml.
+# images    = file names from images/projects/  (the first one becomes the tile)
+# video     = optional file name from public/videos/
+# links     = only add links that really work.
+
+- id: eduflow
+  name: EduFlow AI
+  subtitle: Multi-agent academic assistant
+  category: Generative AI
+  summary: An assistant that checks assignments, email, schedules and course files. Model routing and caching cut inference costs by about 90%.
+  question: Can one assistant keep track of a student’s assignments, email and calendar?
+  contribution: I built and deployed an assistant with 17 specialized agents that work with Canvas, Gmail, Google Calendar and Google Drive.
+  decision: Model tiering and semantic caching keep the cost of each answer down.
+  evidence: About 90% lower inference cost, and all 121 assistant tests passed.
+  cover: { name: EduFlow AI, figure: "17", caption: LangGraph agents, note: ≈90% lower inference cost }
+  images: []
+  built:
+    - Built and deployed an academic assistant with 17 specialized LangGraph agents and ChromaDB retrieval.
+    - Integrated Canvas, Gmail, Google Calendar and Google Drive using multi-user OAuth 2.0.
+    - Created 121 tests for standard requests, multi-turn conversations, adversarial inputs and prompt injection.
+    - Added Langfuse tracing, rate limiting, and 43 pytest tests with GitHub Actions for continuous integration.
+  results:
+    - Reduced inference costs by approximately 90% through model tiering and semantic caching.
+    - Fixed agent routing errors over four debugging rounds until all 121 tests passed.
+  tools: [LangGraph, FastAPI, Next.js, ChromaDB, OAuth 2.0, Langfuse, Docker]
+  # Skills shown as "used in" this project, beyond the tools above
+  alsoUses: [RAG, Multi-Agent Systems, LLM Evaluation, GitHub Actions]
+  links:
+    - { label: Open the live app, url: "https://eduflow-ai-two.vercel.app", note: Sign-in required }
+  aliases: [eduflow, edu flow, eduflow ai, academic assistant, multi agent assistant]
+
+- id: padhai
+  name: PadhAI
+  subtitle: Offline on-device AI tutor
+  category: Generative AI
+  summary: A tutor that runs on the student’s device and answers questions offline, with over 7,900 practice questions.
+  question: Can a student get help from an AI tutor without internet access?
+  contribution: I built a tutor that answers questions from textbooks and adds quizzes from a bank of 7,900+ practice questions.
+  decision: A quantized language model runs in llama.cpp on the student’s own device.
+  evidence: Works offline, with retrieval across 380+ NCERT textbook PDFs.
+  cover: { name: PadhAI, figure: "380+", caption: NCERT PDFs, note: Works offline }
+  images: []
+  built:
+    - Built an offline tutor with a quantized language model running in llama.cpp and deployed it on-device.
+    - Added retrieval-augmented generation (RAG) across 380+ NCERT PDFs.
+    - Added optical character recognition, quizzes, and a bank of 7,900+ multiple-choice questions.
+  results: []
+  tools: [Python, llama.cpp, GGUF, Flask, ChromaDB, RAG, OCR]
+  links: []
+  aliases: [padhai, padh ai, padhi, offline tutor, ai tutor, tutor, ncert]
+
+- id: document-portal
+  name: Intelligent Document Portal
+  subtitle: Multi-document RAG system
+  category: Generative AI
+  summary: A search tool that answers questions across multiple documents and cites the passages behind each answer.
+  question: Which document has the answer, and where does it say so?
+  contribution: I built and deployed a search tool that answers questions across several documents and cites its sources.
+  decision: Maximal marginal relevance reduces repeated passages in the search results.
+  evidence: Previously deployed. That deployment is now offline.
+  cover: { name: Document Portal, figure: RAG, caption: Answers with citations, note: Multi-document search }
+  images: []
+  built:
+    - Deployed a multi-document RAG system with semantic search and cited answers.
+    - Used maximal marginal relevance to reduce redundant search results and added safeguards against prompt injection.
+  results: []
+  tools: [LangChain, LangGraph, Pinecone, Qdrant, AWS, FastAPI, Docker]
+  alsoUses: [RAG]
+  links: []
+  note: The previous deployment is offline.
+  aliases: [document portal, intelligent document portal, doc portal, portal, rag system, document search]
+
+- id: uber-fare
+  name: Uber Fare Prediction
+  subtitle: End-to-end machine learning pipeline
+  category: Machine Learning
+  summary: I trained a gradient boosting model on New York City trips. Its fare predictions were off by $1.45 on average.
+  question: How closely can trip data predict an Uber fare in New York City?
+  contribution: I cleaned the trip data, handled outliers, built the features and compared regression models.
+  decision: I selected gradient boosting after comparing it with other regression models.
+  evidence: Predictions missed the actual fare by $1.45 on average, above or below.
+  cover: { name: Uber Fare, figure: "$1.45", caption: Mean absolute error, note: New York City trips }
+  images: []
+  built:
+    - Cleaned New York City trip data, handled outliers, and engineered features for fare prediction.
+    - Compared regression models and selected gradient boosting.
+  results:
+    - "Mean absolute error of $1.45. On average, a predicted fare was $1.45 away from the actual fare, in either direction."
+    - Root mean squared error of $2.09 and R² of 0.68.
+  tools: [Python, scikit-learn, XGBoost]
+  links: []
+  aliases: [uber, uber fare, fare prediction, taxi, fare, r2, r squared, rmse, mae, gradient boosting model]
+
+- id: toolkit
+  name: Data Analysis Toolkit
+  subtitle: Interactive data exploration app
+  category: Data Analytics
+  summary: An interactive app for exploring CSV and Excel files, checking data quality and creating nine types of charts.
+  question: What’s in this dataset, and can I trust it?
+  contribution: I built an app that opens CSV and Excel files, draws charts and checks for missing data and outliers.
+  decision: Streamlit runs the interface and Plotly keeps all nine chart types interactive.
+  evidence: Screenshots from the working app, and public code.
+  images: [toolkit-correlation.jpg, toolkit-charts.jpg, toolkit-csv.jpg]
+  built:
+    - CSV and Excel viewer with search, column filters and export.
+    - Chart generator with nine interactive chart types.
+    - Statistics page covering descriptive statistics, correlation, distributions, hypothesis tests, missing data and outliers.
+  results: []
+  tools: [Python, Streamlit, Plotly, pandas, NumPy, SciPy]
+  links:
+    - { label: View the code, url: "https://github.com/singhdushyant-13/TOOLKIT" }
+  aliases: [toolkit, tool kit, data analysis toolkit, data toolkit, streamlit app, csv viewer, chart generator]

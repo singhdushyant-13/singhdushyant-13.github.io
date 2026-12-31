@@ -1,0 +1,10 @@
+# The Events section and its menu link stay hidden until there are at least 3 events here.
+#
+# To add one: put the photo in photo-inbox/events/, run "npm run photos", then add, for example:
+#
+# - title: UNT Data Science Showcase
+#   detail: Presenter, October 2026
+#   image: showcase.jpg
+#   alt: Dushyant presenting a poster
+
+[]

@@ -1,0 +1,11 @@
+# The clickable timeline in the Resume section, newest first.
+# type: work, education or research
+
+- { date: Summer 2027, type: work, title: "Incoming Data Science Intern, Freeport-McMoRan", text: "I’ll join the MIS team remotely to support its work on resource efficiency in copper mining.", link: "#experience" }
+- { date: May 2027, type: education, title: "M.S. in Data Science, University of North Texas", text: "Expected graduation. Coursework includes Machine Learning, NLP, Generative AI, Prompt Engineering, and Probability & Statistics." }
+- { date: Aug 2026 – Present, type: work, title: "Graduate Instructional Assistant, UNT", text: "I built MRM-Bench and give students feedback on their Tableau dashboards.", link: "#role-instructional-assistant" }
+- { date: "2026", type: research, title: "First-author manuscript submitted", text: "“From Rejection to Repair: What Verdict Accuracy Misses in AI Code Review,” submitted to Information & Management.", link: "#research" }
+- { date: May – Aug 2026, type: work, title: "IT Compliance Intern, UNT System", text: "Built Power BI dashboards and automated summaries of audit findings and policies.", link: "#role-compliance-intern" }
+- { date: Jan – Apr 2026, type: work, title: "Graduate Research Assistant, UNT", text: "Analyzed research datasets in Python and Excel, and built Tableau visualizations for faculty and stakeholders.", link: "#role-research-assistant" }
+- { date: 2021 – 2025, type: education, title: "B.Tech in Computer Science & Engineering", text: "Technocrats Institute of Technology Excellence, India." }
+- { date: Certificate, type: education, title: "IBM Data Science Professional Certificate", text: "Coursework in data analysis, visualization and machine learning.", link: "#certifications" }

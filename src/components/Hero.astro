@@ -1,0 +1,202 @@
+---
+import { getImage } from 'astro:assets';
+import { content } from '../lib/content';
+import { image } from '../lib/images';
+import Icon from './Icon.astro';
+
+const { site, homepage } = content;
+const nextRole = content.experience.find((job) => job.incoming);
+const [first, ...rest] = site.name.split(' ');
+const slides = await Promise.all(
+  homepage.photos.map(async (photo) => {
+    const src = image('homepage', photo.file);
+    // Smaller copies for phones. The original is used as it is at the largest size.
+    const small = await Promise.all(
+      [640, 960, 1200].filter((w) => w < src.width).map(async (width) => `${(await getImage({ src, width, format: 'webp', quality: 80 })).src} ${width}w`),
+    );
+    return { ...photo, src: src.src, srcset: [...small, `${src.src} ${src.width}w`].join(', '), width: src.width, height: src.height };
+  }),
+);
+// On laptops the photo fills the right side of the opening screen. On phones it fills the width,
+// where 80vw picks a copy that stays sharp and still loads quickly on a slow connection.
+const sizes = '(min-width: 1200px) min(78vw, 125vh), (min-width: 550px) and (min-aspect-ratio: 1/1) min(78vw, 125vh), 80vw';
+const many = slides.length > 1;
+---
+<div class="measure">
+<section class="hero" id="home" data-hero data-first={homepage.firstPhotoSeconds} data-other={homepage.otherPhotoSeconds} aria-label="Introduction">
+  <div class="slides" id="home-photos" role="group" aria-label="Portfolio photos" aria-roledescription={many ? 'carousel' : undefined}>
+    {slides.map((s, i) => (
+      <img
+        class:list={['slide', { on: i === 0, closer: s.closeCrop }]} alt={s.alt} width={s.width} height={s.height} sizes={sizes} data-caption={s.caption}
+        style={`--focus:${s.focus};--focus-wide:${s.focusWide};--tall-zoom:${s.tallZoom}`} aria-hidden={i === 0 ? undefined : 'true'} draggable="false"
+        {...(i === 0 ? {src: s.src, srcset: s.srcset, fetchpriority: 'high'} : {'data-src': s.src, 'data-srcset': s.srcset})}
+      />
+    ))}
+  </div>
+
+  <div class="heading">
+    <div class="identity">
+      <p class="degree">M.S. Data Science ’{content.education[0].dates.slice(-2)} <span>·</span> <span class="school">{content.education[0].school}</span><abbr title={content.education[0].school}>UNT</abbr></p>
+      <h1>{first} <span>{rest.join(' ')}</span></h1>
+      <p class="role">
+        <span class="sr-only">{site.titles.join(', ')}.</span>
+        <span class="typed" aria-hidden="true" data-typed={JSON.stringify(site.titles)}>{site.titles[0]}</span>
+      </p>
+    </div>
+    <div class="offer">
+      <p class="pitch">{site.introduction}</p>
+      <div class="actions">
+        <a href="#projects" class="primary" data-view-projects>View projects<Icon name="bx:right-arrow-alt"/></a>
+        <a href={`/${site.resumeFile}`} class="secondary" data-view-resume target="_blank" rel="noopener" aria-label="View résumé (PDF, opens in a new tab)"><Icon name="bx:file"/>View résumé</a>
+      </div>
+      <ul class="next">
+        {nextRole && (
+          <li><Icon name="bx:briefcase" /><a href="#experience" data-incoming><strong>Incoming {nextRole.role.replace(/ \(MIS\)$/, '')}</strong><span class="sr-only"> · </span><span>{nextRole.organization} · {nextRole.dates}</span></a></li>
+        )}
+        <li data-availability><Icon name="bx:calendar-check" />{site.availabilityShort}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="controls" role="group" aria-label="Photo controls">
+    <p class="caption" data-caption-live aria-atomic="true">
+      {many && <span class="count" data-count>01 / {String(slides.length).padStart(2, '0')}</span>}
+      <span class="sr-only" data-caption>{slides[0].caption}</span>
+      {many && <span class="track" aria-hidden="true">
+        {slides.map((_, i) => <span class:list={['marker', { active: i === 0 }]}></span>)}
+      </span>}
+    </p>
+    {many && <button type="button" class="pause" data-pause aria-label="Pause slideshow">
+      <span data-running><Icon name="bx:pause" />Pause</span><span data-stopped hidden><Icon name="bx:play" />Play</span>
+    </button>}
+    {many && <button type="button" data-prev aria-label="Previous photo"><Icon name="bx:left-arrow-alt" /></button>}
+    {many && <button type="button" data-next aria-label="Next photo"><Icon name="bx:right-arrow-alt" /></button>}
+    <button type="button" class="photos" data-photos aria-label="Hide photos" aria-expanded="true" aria-controls="home-photos">
+      <span class="show-photos"><Icon name="bx:images"/>Photos</span>
+      <span class="hide-photos"><Icon name="bx:hide"/></span>
+    </button>
+  </div>
+</section>
+</div>
+
+<style>
+  /* Phones and upright tablets: the photo carries the name, and the introduction sits right below it. */
+  .hero {
+    --stage: clamp(350px, 118cqw, max(62svh, 440px));
+    position:relative; display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto;
+    overflow:hidden; background:#0a2034; color:#fff; touch-action:pan-y pinch-zoom;
+  }
+  /* The hero's own size can't depend on itself, so a plain wrapper is the measuring box. */
+  .measure { container-type:inline-size; }
+  .slides { grid-area:1/1; position:relative; height:var(--stage); overflow:hidden; }
+  .slide { position:absolute; inset:0; width:100%; height:calc(100% * var(--tall-zoom, 1)); max-width:none; object-fit:cover; object-position:var(--focus);
+    opacity:0; visibility:hidden; user-select:none; transition:opacity .85s ease-in-out, visibility 0s .85s; }
+  .slide.on { opacity:1; visibility:visible; transition:opacity .85s ease-in-out; }
+  .slide.closer { transform:scale(1.42); transform-origin:46% 40%; }
+  .slides::after { content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg,#041426f7,#061a2eeb 22%,#081f34c9 36%,#0a243a57 43%,transparent 52%),linear-gradient(0deg,#0a2034 1%,#0a2034b8 13%,transparent 30%); }
+  .heading { display:contents; }
+  .identity { grid-area:1/1; position:relative; z-index:1; align-self:start; padding:calc(var(--stage) * .035 + env(safe-area-inset-top)) max(22px,5cqw) 0; pointer-events:none; }
+  .degree { display:flex; align-items:center; gap:.75em; min-height:32px; font:680 clamp(10px,2.7cqw,13px)/1.4 var(--body); color:#d2efff; text-transform:uppercase; letter-spacing:.13em; }
+  .degree::before { content:""; width:2.3em; height:2px; background:var(--sky); }
+  .degree abbr { text-decoration:none; }
+  .school { display:none; }
+  h1 { font:400 min(13cqw, calc(var(--stage) * .112))/.99 var(--display); letter-spacing:-.023em; }
+  h1 span { display:block; white-space:nowrap; }
+  .role { margin-top:calc(var(--stage) * .016); font:600 min(5.25cqw, calc(var(--stage) * .046))/1.3 var(--body); letter-spacing:-.02em; white-space:nowrap; }
+  .typed { display:inline-block; color:#8ddfff; font-weight:580; }
+
+  .offer { grid-area:2/1; padding:16px max(22px,5cqw) 26px; }
+  .pitch { color:#e9f2fb; line-height:1.55; font-size:clamp(16px,4.2cqw,20px); max-width:44ch; text-wrap:pretty; }
+  .actions { display:flex; margin-top:16px; gap:10px; max-width:440px; }
+  .actions a { flex:1; display:inline-flex; justify-content:center; align-items:center; min-height:48px; gap:8px; padding:10px 8px;
+    font-size:clamp(14px,3.8cqw,15px); font-weight:650; line-height:1.35; white-space:nowrap; border:1px solid transparent; border-radius:8px; transition:background .2s, border-color .2s; }
+  .actions :global(svg) { font-size:18px; }
+  .actions .primary { background:#89dfff; color:#041d32; }
+  .actions .secondary { border-color:#d3e9ff80; color:#fff; background:#071b2e55; }
+  .actions a:hover { text-decoration:none; }
+  .actions .primary:hover { background:#b5ebff; }
+  .actions .secondary:hover { background:#ffffff24; border-color:white; }
+  .next { display:grid; margin-top:12px; font-size:clamp(13.5px,3.6cqw,16px); line-height:1.45; color:#dbe9f5; }
+  .next li { display:flex; gap:11px; align-items:center; min-height:34px; }
+  .next :global(svg) { color:var(--sky); font-size:19px; }
+  .next a { display:grid; min-height:44px; padding-block:3px; align-content:center; color:#dbe9f5; }
+  .next strong { color:#fff; font-weight:640; text-decoration:underline; text-decoration-color:#7ed7ff80; text-underline-offset:4px; }
+  .next a:hover { text-decoration:none; }
+  .next a:hover strong { color:var(--sky); }
+
+  .controls { grid-area:1/1; align-self:end; position:relative; z-index:2; display:flex; align-items:center; gap:2px; margin:0 calc(max(22px,5cqw) - 10px) 2px max(22px,5cqw); }
+  .caption { flex:1; display:flex; align-items:center; gap:12px; }
+  .count { font-size:12px; font-weight:630; letter-spacing:.09em; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .track { display:flex; width:clamp(36px,5cqw,64px); gap:4px; }
+  .marker { height:3px; flex:1; border-radius:3px; background:#d2e6f080; transition:background .3s; }
+  .marker.active { background:#85dfff; }
+  .controls button { display:grid; place-items:center; min-width:44px; height:44px; border-radius:22px; color:#f5fbff; font-size:24px; transition:background .2s; }
+  .controls button span { display:flex; align-items:center; }
+  .controls .pause { margin-right:4px; padding:0 14px 0 10px; border:1px solid #cfe8f966; background:#071b2e99; font-size:14px; font-weight:620; }
+  .controls .pause span { gap:5px; }
+  .pause :global(svg) { font-size:21px; }
+  .controls .photos { font-size:20px; }
+  .hero :is(button,a):focus-visible { outline-color:white; }
+  @media (hover:hover) { .controls button:hover { background:#33617f; } }
+  @container (max-width:349px) { .track { display:none; } }
+  @container (min-width:700px) {
+    .degree abbr { display:none; }
+    .school { display:inline; }
+    .offer { display:grid; grid-template-columns:1fr auto; gap:0 36px; padding-block:22px 34px; }
+    .actions { grid-column:1; align-self:start; }
+    .next { grid-area:1/2/span 2; margin:0; align-content:start; }
+  }
+
+  /* Laptops, landscape tablets and phones held sideways: text on the left, photo on the right. */
+  @media (min-width:1200px), (min-width:550px) and (min-aspect-ratio:1/1) {
+    .hero { min-height:100vh; min-height:100svh; grid-template-rows:1fr; align-items:center; background:linear-gradient(146deg,#0b2744 0%,#10375a 50%,#071e37 98%); }
+    .slides { position:absolute; inset:0; height:auto; }
+    .slide { inset:0 max(-4%,-5svh) 0 auto; width:min(78%,125svh); height:100%; object-position:var(--focus-wide);
+      mask-image:linear-gradient(90deg,transparent,#00000016 10%,#0000004a 22%,#000000a8 34%,#000000f5 48%,#000 57%); }
+    .slide.closer { transform-origin:35% 40%; }
+    .slides::after { background:linear-gradient(90deg,#0415295c 6%,#0416295c 43%,transparent 62%),linear-gradient(180deg,#04162b36,transparent 29%),linear-gradient(0deg,#041322e0 0%,#04132280 10%,transparent 26%); }
+    .heading { display:block; grid-area:1/1; position:relative; z-index:1; width:46%; margin-left:max(6.2cqw,calc(env(safe-area-inset-left) + 10px)); padding-block:clamp(16px,5svh,64px); pointer-events:none; }
+    .heading :is(a,p,li) { pointer-events:auto; }
+    .identity,.offer { display:block; padding:0; }
+    .degree { min-height:0; margin-bottom:min(2.6svh,24px); font-size:clamp(10px,1cqw,13px); }
+    h1 { font-size:clamp(34px, min(7.1cqw,10.2svh), 112px); line-height:1.02; }
+    .role { font-size:clamp(16px,2.2cqw,31px); margin-top:min(2svh,18px); }
+    .pitch { font-size:clamp(15px,1.45cqw,20px); max-width:40ch; margin-top:min(2.2svh,20px); text-wrap:balance; }
+    .actions { margin-top:min(3.2svh,30px); }
+    .actions a { flex:none; padding-inline:clamp(12px,1.9cqw,22px); font-size:clamp(14px,1.3cqw,15px); }
+    .next { margin-top:min(3.4svh,32px); padding-top:min(1.8svh,16px); border-top:1px solid #ffffff2e; max-width:430px; font-size:clamp(13.5px,1.25cqw,16px); }
+    .controls { align-self:end; justify-self:end; margin:0 max(3.4cqw,calc(env(safe-area-inset-right) + 10px)) max(3.4svh,calc(env(safe-area-inset-bottom) + 6px)) 0; }
+    .caption { margin-right:10px; text-shadow:0 1px 6px #04132299; }
+  }
+  @media (min-width:550px) and (max-width:1199px) and (min-aspect-ratio:1/1) {
+    .heading { width:48%; }
+    .degree .school { display:none; }
+    .degree abbr { display:inline; }
+  }
+  /* Small sideways phones: leave room under the text for the photo controls. */
+  @media (min-width:550px) and (max-width:759px) and (min-aspect-ratio:1/1) {
+    .heading { padding-bottom:62px; }
+    .actions :global(svg) { display:none; }
+  }
+
+  /* The visitor hid the photos: only the introduction remains. */
+  .hero[data-intro] { grid-template-rows:auto auto; background:radial-gradient(ellipse at 76% 5%,#164365 0,transparent 63%),linear-gradient(135deg,#0d2944,#091f36 74%,#0b2945); }
+  [data-intro] .heading { display:block; grid-area:1/1; width:auto; margin:0; padding:clamp(56px,10svh,110px) max(22px,5cqw) 8px; text-align:center; }
+  [data-intro] :is(.identity,.offer) { display:block; padding:0; }
+  [data-intro] .degree { justify-content:center; margin-bottom:14px; }
+  [data-intro] .degree::after { content:""; width:2.3em; height:2px; background:var(--sky); }
+  [data-intro] h1 { font-size:min(14cqw,15svh,130px); line-height:1.01; }
+  [data-intro] .role { font-size:clamp(19px,2.4cqw,32px); margin-top:12px; }
+  [data-intro] .pitch { margin:16px auto 0; text-wrap:balance; }
+  [data-intro] .actions { justify-content:center; margin:22px auto 0; }
+  [data-intro] .next { width:fit-content; max-width:none; margin:18px auto 0; padding:0; border:0; text-align:left; }
+  [data-intro] .controls { grid-area:2/1; justify-self:center; margin:4px 0 20px; }
+  [data-intro] .controls .photos { padding-inline:14px; font-size:14px; font-weight:600; color:#cfe7f7; }
+  [data-intro] .controls > :not([data-photos]), [data-intro] .controls .hide-photos, .hero:not([data-intro]) .show-photos, :global(html:not(.js)) .controls { display:none; }
+  .controls .show-photos { gap:9px; }
+  .show-photos :global(svg) { font-size:21px; }
+  @media (min-width:1200px), (min-width:550px) and (min-aspect-ratio:1/1) {
+    .hero[data-intro] { grid-template-rows:1fr auto; }
+  }
+</style>

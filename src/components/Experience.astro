@@ -1,0 +1,57 @@
+---
+import { content, rich } from '../lib/content';
+---
+<section class="section" id="experience" aria-labelledby="experience-title">
+  <div class="wrap">
+    <h2 class="title" id="experience-title">Experience</h2>
+    <ol>
+      {content.experience.map((job) => (
+        <li class:list={['reveal', { upcoming: job.incoming }]} id={`role-${job.id}`}>
+          <div class="when"><p>{job.dates}</p><p class="place">{job.location}</p></div>
+          <div class="entry">
+            <h3>{job.role}{job.incoming && <span class="soon">Incoming</span>}</h3>
+            <p class="org">{job.organization}</p>
+            {job.incoming && job.points.length > 0 && <Fragment><p>{job.short}</p><p class="scope">Expected responsibilities</p></Fragment>}
+            {job.points.length
+              ? <ul class="points">{job.points.map((p) => <li set:html={rich(p)} />)}</ul>
+              : <p>{job.short}</p>}
+            {job.link && <a class="more" href={job.link.url}>{job.link.label}</a>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  ol { --dates:clamp(175px,15vw,210px); --gap:clamp(24px,2.4vw,38px); }
+  ol > li { display:grid; grid-template-columns:var(--dates) minmax(0,1fr); column-gap:var(--gap);
+    position:relative; scroll-margin-top:58px; }
+  ol > li:not(:last-child) { padding-bottom:46px; }
+  ol > li:not(:last-child)::after { content:""; position:absolute; top:13px; bottom:-13px; left:var(--dates); width:2px; background:#d6e5f0; }
+  .entry { position:relative; }
+  .entry::before { content:""; position:absolute; z-index:1; width:12px; height:12px; top:8px;
+    left:calc(-1 * var(--gap) - 5px); border-radius:50%; background:var(--accent); box-shadow:0 0 0 5px white; }
+  .upcoming .entry::before { background:white; border:2px solid var(--accent); box-shadow:0 0 0 5px #ddf2ff; }
+  .when { padding-right:18px; font-size:15px; font-weight:660; color:var(--accent-ink); }
+  .place { margin-top:3px; font-size:14px; font-weight:450; color:var(--muted); }
+  h3 { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; letter-spacing:-.02em;
+    font-size:clamp(20px,1.68vw,25px); font-weight:720; color:var(--navy); }
+  .soon { padding:4px 10px; background:#e1f3fe; border-radius:4px; font:700 11px/1.5 var(--body);
+    color:#055887; letter-spacing:.08em; text-transform:uppercase; }
+  .org { margin:5px 0 12px; color:var(--accent-ink); font-size:16px; line-height:1.4; font-weight:620; }
+  .points { max-width:80ch; gap:8px; line-height:1.63; }
+  .scope { color:var(--navy); font-size:14px; font-weight:680; margin:16px 0 6px; }
+  .more { display:inline-flex; align-items:center; min-height:44px; font-size:15px; font-weight:650; text-decoration:underline; text-underline-offset:4px; }
+  .points :global(strong) { color:var(--navy); }
+  @media (max-width:799px) {
+    ol > li { display:block; }
+    ol > li:not(:last-child) { padding-bottom:26px; border-bottom:1px solid var(--line); margin-bottom:24px; }
+    ol > li::after,.entry::before { display:none; }
+    .when { display:flex; gap:3px 14px; flex-wrap:wrap; align-items:baseline; margin-bottom:8px; font-size:14px; padding:0; }
+    .place { margin:0; font-size:13px; }
+    h3 { column-gap:9px; }
+    .org { font-size:15px; }
+    .soon { font-size:10px; padding:3px 7px; }
+  }
+</style>

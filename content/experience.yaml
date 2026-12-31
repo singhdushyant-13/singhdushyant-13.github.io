@@ -1,0 +1,52 @@
+# Jobs, newest first. Set incoming: true for a role that hasn't started yet.
+# An incoming role shows "short" as its summary and "points" as expected responsibilities.
+
+- id: freeport
+  role: Data Science Intern (MIS)
+  organization: Freeport-McMoRan
+  location: Phoenix, AZ (Remote)
+  dates: Summer 2027
+  incoming: true
+  short: I’ll support the MIS team’s work on using sensor data to improve resource efficiency in copper mining.
+  points:
+    - Test hypotheses with **sensor data** about how operating conditions affect resource use.
+    - Support **ensemble and deep learning models**.
+    - Visualize results using cloud tools such as **Microsoft Azure**.
+  aliases: [freeport, freeport mcmoran, fcx, mcmoran, incoming internship, upcoming internship, next internship, copper mining, mining internship, mis internship, freeport internship]
+
+- id: instructional-assistant
+  role: Graduate Instructional Assistant
+  organization: University of North Texas
+  location: Denton, TX
+  dates: Aug 2026 – Present
+  short: I built MRM-Bench and review student work in a data visualization course.
+  points:
+    - Built **MRM-Bench** to evaluate how well AI agents identify and explain defects in credit risk models.
+    - Review students’ **Tableau dashboards** and give feedback on chart selection, trend interpretation and the evidence behind their conclusions.
+  link: { label: See the MRM-Bench research, url: "#mrm-bench" }
+  tools: [Tableau]
+  aliases: [instructional assistant, teaching assistant, graduate assistant, gia, ta, teaching, teach, grading, worked with students, work with students, helped students]
+
+- id: compliance-intern
+  role: IT Compliance Intern
+  organization: UNT System IT Shared Services
+  location: Denton, TX
+  dates: May 2026 – Aug 2026
+  short: Built nine Power BI dashboards and cut manual review time by about 40%.
+  points:
+    - Built **nine Power BI dashboards** with SharePoint, ServiceNow API and Excel data to track risks, audits, accessibility reviews and special access requests.
+    - Automated audit and policy summaries, reducing manual review time by **about 40%**. Presented findings to IT security and compliance leaders.
+  tools: [Power BI, SharePoint, ServiceNow APIs, Excel]
+  aliases: [compliance, it compliance, compliance intern, unt system, shared services, audit, grc, vpat]
+
+- id: research-assistant
+  role: Graduate Research Assistant
+  organization: College of Information Science, University of North Texas
+  location: Denton, TX
+  dates: Jan 2026 – Apr 2026
+  short: Prepared research datasets, reviewed literature and reported findings.
+  points:
+    - Cleaned and analyzed research data in **Python and Excel** and reviewed the literature to inform study design and manuscript preparation.
+    - Created **Tableau visualizations** and Excel reports to help faculty interpret the findings.
+  tools: [Python, Excel, Tableau]
+  aliases: [research assistant, gra, college of information science, literature review]

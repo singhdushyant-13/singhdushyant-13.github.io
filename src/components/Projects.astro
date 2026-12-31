@@ -1,0 +1,194 @@
+---
+import { Image } from 'astro:assets';
+import { content } from '../lib/content';
+import { image } from '../lib/images';
+import Icon from './Icon.astro';
+import ProjectCover from './ProjectCover.astro';
+import { toolIcon } from '../lib/tools';
+
+const { projects } = content;
+const filters = ['All', ...new Set(projects.map((p) => p.category))];
+const outside = (url: string) => url.startsWith('http');
+---
+<section class="section tint" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <h2 class="title" id="projects-title">Projects</h2>
+    <div class="tabs filters" role="group" aria-label="Filter projects" data-filters="projects">
+      {filters.map((f, i) => <button type="button" data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>)}
+    </div>
+    <p class="sr-only" role="status" data-filter-status></p>
+
+    <ul class="list" data-filter-list>
+      {projects.map((p, i) => {
+        const action = p.links.find((l) => outside(l.url));
+        return (
+          <li class:list={['item', 'reveal', { shot: p.images[0] }]} style={`--i:${i % 2}`} id={`project-${p.id}`} data-kind={p.category}>
+            <div class="picture">
+              {p.images[0]
+                ? <Image src={image('projects', p.images[0])} alt={`${p.name}, screenshot of the working app`} widths={[480, 800, 1200]} sizes="(min-width: 1200px) 600px, (min-width: 760px) 56vw, 92vw" loading="lazy" />
+                : <ProjectCover project={p} />}
+            </div>
+            <div class="text">
+              <div class="name"><h3>{p.name}</h3><p class="kicker">{p.category}</p></div>
+              <p class="question">{p.question}</p>
+              <p>{p.contribution}</p>
+              <dl class="facts">
+                <div><dt>Technical decision</dt><dd>{p.decision}</dd></div>
+                <div><dt>Evidence</dt><dd>{p.evidence}</dd></div>
+              </dl>
+              <div class="do">
+                <button type="button" class="btn ghost open" aria-haspopup="dialog" aria-label={`Read the ${p.name} case study`} data-open={p.id}>Case study</button>
+                {action && <a class="out" href={action.url} target="_blank" rel="noopener">{action.label}<Icon name="bx:link-external" /></a>}
+                {action?.note && <span class="linknote">{action.note}</span>}
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+{projects.map((p, i) => {
+  const prev = projects[(i - 1 + projects.length) % projects.length];
+  const next = projects[(i + 1) % projects.length];
+  return (
+    <dialog class="sheet" id={`dialog-${p.id}`} aria-labelledby={`dialog-${p.id}-title`} data-project={p.id}>
+      <div class="top">
+        <div><h2 id={`dialog-${p.id}-title`} tabindex="-1">{p.name}</h2><p class="subtitle">{p.subtitle}</p></div>
+        <button class="close" type="button" aria-label="Close" data-close><Icon name="bx:x" /></button>
+      </div>
+      <div class="body" tabindex="0" role="region" aria-label={`${p.name} details`}>
+        {p.video && <video controls preload="none" playsinline poster={p.images[0] ? image('projects', p.images[0]).src : undefined}><source src={`/videos/${p.video}`} /></video>}
+        {p.images.length > 0 && (
+          <div class="gallery" data-gallery>
+            {p.images.map((file, n) => <Image src={image('projects', file)} alt={`${p.name}, screenshot ${n + 1} of ${p.images.length}`} widths={[640, 960, 1440, 1800]} sizes="(min-width: 900px) 760px, 92vw" loading="lazy" class={n === 0 ? 'on' : undefined} />)}
+            {p.images.length > 1 && (
+              <div class="thumbs">
+                {p.images.map((file, n) => <button type="button" data-thumb={n} aria-label={`Show screenshot ${n + 1}`} aria-pressed={n === 0 ? 'true' : 'false'}><Image src={image('projects', file)} alt="" width={200} loading="lazy" /></button>)}
+              </div>
+            )}
+          </div>
+        )}
+        {!p.images.length && <div class="drawing"><ProjectCover project={p} uid="case-" /></div>}
+        <p class="lead">{p.question}</p>
+        <p class="about">{p.summary}</p>
+        <h3>What I built</h3>
+        <ul class="points">{p.built.map((b) => <li>{b}</li>)}</ul>
+        <h3>Technical decision</h3>
+        <p>{p.decision}</p>
+        {p.results.length > 0 && <Fragment><h3>Results</h3><ul class="points">{p.results.map((r) => <li>{r}</li>)}</ul></Fragment>}
+        {!p.results.length && <Fragment><h3>Evidence</h3><p>{p.evidence}</p></Fragment>}
+        <h3>Tools</h3>
+        <p class="stack">{p.tools.map((t) => <span><Icon name={toolIcon(t)} />{t}</span>)}</p>
+        {p.links.length > 0 && (
+          <div class="links">
+            {p.links.map((l, n) => {
+              const out = l.url.startsWith('http');
+              return (
+                <p>
+                  <a class:list={['btn', { ghost: n > 0 }]} href={l.url} target={out ? '_blank' : undefined} rel={out ? 'noopener' : undefined}>{l.label}{out && <Icon name="bx:link-external" />}</a>
+                  {l.note && <span class="linknote">{l.note}</span>}
+                </p>
+              );
+            })}
+          </div>
+        )}
+        {p.note && <p class="linknote">{p.note}</p>}
+      </div>
+      <div class="foot">
+        <button type="button" data-go={prev.id}><Icon name="bx:chevron-left" /><span><span class="sr-only">Previous project: </span>{prev.name}</span></button>
+        <button type="button" data-go={next.id}><span><span class="sr-only">Next project: </span>{next.name}</span><Icon name="bx:chevron-right" /></button>
+      </div>
+    </dialog>
+  );
+})}
+
+<style>
+  #projects { padding-top:clamp(34px,4.6vw,68px); }
+  .title { margin-bottom:clamp(20px,3vw,38px); }
+  .filters { margin:-8px 0 20px -14px; }
+  .list { display:grid; grid-template-columns:minmax(0,1fr); gap:44px; }
+  .item { position:relative; display:flex; flex-direction:column; min-width:0; scroll-margin-top:24px; }
+  .picture { border-radius:clamp(10px,1.3vw,18px); transition:box-shadow .35s var(--ease), transform .35s var(--ease); }
+  .picture img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:inherit; }
+  .text { flex:1; display:flex; flex-direction:column; padding-top:18px; font-size:15.5px; line-height:1.6; }
+  .name { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 16px; }
+  .name h3 { font-size:17px; color:var(--navy); }
+  .question { margin:6px 0 10px; font:400 clamp(23px,2vw,28px)/1.2 var(--display); letter-spacing:-.012em; color:var(--navy); text-wrap:balance; }
+  .facts { display:grid; gap:9px; margin-top:14px; }
+  .facts dt { font-size:13px; line-height:1.5; font-weight:680; color:var(--accent-ink); }
+
+  .do { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-top:auto; padding-top:18px; }
+  .do .btn { padding-inline:18px; }
+  .out { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding-inline:4px; font-size:15px; font-weight:650; text-decoration:underline; text-underline-offset:4px; }
+  .do .linknote { font-size:14px; }
+
+  /* The cover opens the case study too. It's the same button, stretched over the picture. */
+  .open::after { content:""; position:absolute; inset:0 0 auto; aspect-ratio:640/344; border-radius:clamp(10px,1.3vw,18px); }
+  .shot .open::after { aspect-ratio:4/3; }
+  .picture :global(.pf-cover > svg) { transition:transform .6s var(--ease); transform-origin:72% 50%; }
+  @media (hover:hover) {
+    .item:has(.open:hover) .picture { transform:translateY(-3px); box-shadow:0 14px 30px -14px #0a2c4c80; }
+    .item:has(.open:hover) .picture :global(.pf-cover > svg) { transform:scale(1.03); }
+  }
+  @media (prefers-reduced-motion:reduce) { .item .picture, .item .picture :global(.pf-cover > svg) { transform:none !important; } }
+
+  @media (min-width:760px) {
+    .list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:52px clamp(26px,3vw,40px); }
+    /* A real screenshot gets a full row, so it's large enough to read. */
+    .shot { grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:0 clamp(26px,3vw,40px); align-items:center; padding-top:44px; border-top:1px solid #c5d6e4; }
+    .shot .text { padding:0; }
+    .shot .open::after { display:none; }
+    .shot .do { margin-top:0; }
+  }
+  @media (min-width:980px) {
+    .wrap { display:grid; grid-template-columns:auto 1fr; align-items:start; }
+    .list { grid-column:1/-1; }
+    .filters { margin:6px 0 0; justify-content:flex-end; gap:2px; }
+    .filters button { padding-inline:12px; }
+  }
+  @media (max-width:640px) { .filters { margin:-9px 0 18px -9px; gap:0 2px; } .filters button { padding:7px 9px; font-size:13.5px; } .filters button::after { left:9px; right:9px; } }
+
+  .sheet { width: min(840px, calc(100vw - 32px)); max-height: min(88vh, 920px); overflow: hidden; }
+  .sheet[open] { display: flex; flex-direction: column; }
+  .top { border-bottom:1px solid var(--line); margin-bottom:20px; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 26px 28px 18px 40px; }
+  .top h2 { font: 400 33px/1.2 var(--display); letter-spacing:-.02em; color: var(--navy); }
+  .top h2:focus { outline: none; }
+  .subtitle { color: var(--muted); }
+  .close:hover { background: var(--tint); }
+  .body:focus-visible { outline-offset: -3px; }
+  .body { flex: 1; min-height: 0; padding: 0 40px 32px; overflow-y: auto; overscroll-behavior: contain; }
+  .body h3 { margin: 24px 0 8px; font-size: 18px; color: var(--navy); }
+  .lead { font-size: 17px; color:var(--navy); font-weight:520; }
+  .about { margin-top: 8px; }
+  .drawing { margin-bottom: 26px; }
+  .gallery, video { margin-bottom: 26px; }
+  video { width: 100%; background: #000; }
+  .gallery > img { display: none; width: 100%; max-height: 46vh; object-fit: contain; background: var(--tint); }
+  .gallery > img.on { display: block; animation: fade 0.35s ease; }
+  .thumbs { display: flex; gap: 10px; margin-top: 10px; }
+  .thumbs button { width: 104px; border: 2px solid transparent; opacity: 0.7; transition: opacity 0.2s, border-color 0.2s; }
+  .thumbs button:hover, .thumbs button[aria-pressed="true"] { opacity: 1; }
+  .thumbs button[aria-pressed="true"] { border-color: var(--accent); }
+  .stack { display:flex; flex-wrap:wrap; gap:10px 22px; color:var(--navy); font-size:15px; font-weight:550; }
+  .stack span { display:inline-flex; align-items:center; gap:8px; }
+  .stack :global(.icon) { width:min(calc(18px * var(--wide)), 40px); height:auto; }
+  .links { display: flex; flex-wrap: wrap; gap: 14px 20px; margin-top: 28px; }
+  .links p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .linknote { font-size: 14.5px; color: var(--muted); }
+  p.linknote { margin-top: 20px; }
+  .foot { display: flex; justify-content: space-between; gap: 12px; padding: 8px 28px; border-top: 1px solid var(--line); }
+  .foot button { display: flex; align-items: center; gap: 4px; min-height: 46px; padding-inline: 8px; font-size: 14.5px; font-weight: 600; line-height: 1.3; color: var(--accent-ink); text-align: left; }
+  .foot button:last-child { text-align: right; }
+  .foot button:hover { color: var(--navy); }
+  .foot :global(.icon) { font-size: 22px; }
+  @media (max-width: 640px) {
+    .sheet { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; }
+    .top { padding: calc(18px + env(safe-area-inset-top)) 12px 14px 20px; }
+    .top h2 { font-size: 24px; }
+    .body { padding: 0 20px 28px; }
+    .foot { padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); }
+    .thumbs button { width: 84px; }
+  }
+</style>

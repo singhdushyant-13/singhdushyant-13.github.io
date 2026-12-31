@@ -1,0 +1,12 @@
+# One certificate is shown large. Two or more become a gallery automatically.
+#
+# To add the image: put it in photo-inbox/certificates/, run "npm run photos",
+# then write its file name after "image:".
+# verifyUrl: paste the Coursera or Credly link to show a Verify button.
+
+- id: ibm-data-science
+  name: IBM Data Science Professional Certificate
+  issuer: IBM
+  description: A program covering Python, SQL, data cleaning, analysis, visualization and machine learning.
+  image: ""
+  verifyUrl: ""

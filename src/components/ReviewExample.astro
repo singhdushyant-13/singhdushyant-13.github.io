@@ -1,0 +1,56 @@
+---
+// A fictional loan that shows why the same code can be right under one rule and wrong under
+// another. It works without a login, a server, JavaScript or an AI model.
+---
+<section class="lab" id="review-example" aria-labelledby="example-title" data-review-example>
+  <p class="overline">Illustrative loan example</p>
+  <h4 id="example-title">Should a default in month 9 count?</h4>
+  <p class="setup">In this fictional loan, the code never changes. Only the rule does.</p>
+  <div class="live">
+    <fieldset><legend>Required window</legend>
+      <label><input type="radio" name="pf-window" value="6" checked /><span>6 months</span></label>
+      <label><input type="radio" name="pf-window" value="12" /><span>12 months</span></label>
+    </fieldset>
+    <div class="chart" aria-hidden="true">
+      <span class="event">Month 9 · Default</span>
+      <div class="track rule">Rule · <b class="no">6</b><b class="yes">12</b> months<span></span></div>
+      <div class="track">Code · 12 months<span></span></div>
+    </div>
+    <div class="result" role="status" aria-atomic="true" data-verdict><p class="no"><strong>Defect.</strong> The code counts defaults for 12 months. Month 9 falls outside the six months the rule allows.</p><p class="yes"><strong>Correct.</strong> The rule and the code both cover 12 months. The default in month 9 counts.</p></div>
+  </div>
+  <p class="static">With a six-month rule, the code counts the default in error. With a 12-month rule, the same code is correct.</p>
+</section>
+<style>
+  .lab { container-type:inline-size; padding:clamp(20px,2.4vw,32px); background:linear-gradient(125deg,#0a2039,#0c3551); border-radius:16px; color:#ebf7fe; min-width:0; scroll-margin-top:24px; }
+  .overline { color:#8ddfff; font-size:12px; line-height:1.58; letter-spacing:.125em; font-weight:700; text-transform:uppercase; }
+  h4 { font-family:var(--body); font-size:clamp(20px,2vw,25px); font-weight:650; letter-spacing:-.025em; line-height:1.24; margin:7px 0 6px; color:white; }
+  .setup { margin-bottom:18px; font-size:15px; line-height:1.5; color:#cfe2f1; }
+  fieldset { min-width:0; margin:0; padding:0; border:0; display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+  legend { float:left; margin-right:auto; padding:0; font-weight:540; font-size:15px; }
+  label { position:relative; flex:0 0 auto; cursor:pointer; }
+  input { position:absolute; inset:0; margin:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+  label span { display:grid; place-items:center; font-weight:600; border:1px solid #7997b5; border-radius:8px; min-height:44px; font-size:14px; padding:7px 13px; transition:background .2s, border-color .2s, color .2s; }
+  label:hover span { border-color:#d5efff; }
+  input:checked + span { background:#b7ecff; border-color:#b7ecff; color:#082540; }
+  input:focus-visible + span { outline:2px solid white; outline-offset:2px; }
+  .chart { position:relative; margin:22px 0 17px; padding-top:36px; background:repeating-linear-gradient(to right,transparent 0 calc(8.33333% - 1px),#bce9ff21 calc(8.33333% - 1px) 8.33333%) 0 36px/100% calc(100% - 36px) no-repeat; }
+  .chart::after { position:absolute; content:""; border-left:2px dashed #ffca7d; left:75%; top:25px; bottom:0; }
+  .event { position:absolute; left:75%; transform:translateX(-50%); top:0; white-space:nowrap; color:#ffd89a; font-weight:620; font-size:13px; }
+  .track { line-height:1.35; color:#d9eaf8; font-size:14px; font-weight:520; }
+  .track + .track { margin-top:16px; }
+  .track span { display:block; margin-top:6px; height:10px; background:#b1d8ff27; border-radius:3px; overflow:hidden; }
+  .track span::before { content:""; display:block; height:100%; width:100%; background:#b3c3ff; border-radius:3px; }
+  .rule span::before { background:#62dfff; width:50%; transition:width .26s ease-out; }
+  .lab:has([value="12"]:checked) .rule span::before { width:100%; }
+  .yes, .static, .lab:has([value="12"]:checked) .no { display:none; }
+  .lab:has([value="12"]:checked) .yes { display:inline; }
+  .result { border-top:1px solid #88b4d455; padding-top:14px; font-size:15px; line-height:1.5; min-height:4em; }
+  .result p { animation:fade .25s ease; }
+  .lab:has([value="12"]:checked) .result .yes { display:block; }
+  .result .no strong { color:#ffd89a; }
+  .result .yes strong { color:#86f1d0; }
+  @container (max-width:380px) { legend { width:100%; margin-bottom:5px; } label { flex:1; } .result { min-height:5.5em; } }
+  @media (max-width:460px) { .lab { padding:18px 15px; } .event { font-size:12px; } .chart { padding-top:33px; } }
+  @supports not selector(:has(*)) { .live, .setup { display:none; } .static { display:block; } }
+  @media print { .live, .setup { display:none; } .static { display:block; } }
+</style>

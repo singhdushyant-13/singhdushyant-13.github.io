@@ -1,0 +1,43 @@
+---
+// The illustrated cover for a project. The words come from "cover" in content/projects.yaml.
+import type { Project } from '../lib/schema';
+import EduFlowArt from './figures/EduFlowArt.astro';
+import PadhAIArt from './figures/PadhAIArt.astro';
+import DocumentPortalArt from './figures/DocumentPortalArt.astro';
+import UberFareArt from './figures/UberFareArt.astro';
+
+interface Props { project: Project; uid?: string }
+const { project, uid = '' } = Astro.props;
+// The drawing, its accent color and the two small icons for each project.
+const covers = {
+  'eduflow': { Art: EduFlowArt, ink: '#86e4ff', name: 'M-13 -4 0 -11 13 -4 0 3Z M-8 0V6Q0 12 8 6V0 M13 -4V6', foot: 'M-11 -7L-2 2L3 -3L12 6 M5 6H12V-1' },
+  'padhai': { Art: PadhAIArt, ink: '#71f4d9', name: 'M0 -7 Q-6 -12 -12 -9V8Q-6 6 0 11Q6 6 12 8V-9Q6 -12 0 -7V11', foot: 'M-11 -11L11 11M-13 -4Q-10 -7 -7 -7 M-2 -9Q7 -10 13 -4 M-9 1Q-5 -3 -2 -2M4 -2L9 1M-5 6Q0 2 4 6M0 10V11' },
+  'document-portal': { Art: DocumentPortalArt, ink: '#c6baff', name: 'M-9 -8Q-9 -12 -5 -12H4L10 -6V9Q10 12 6 12H-6Q-9 12 -9 9ZM4 -12V-6H10M-4 0H5M-4 5H2', foot: 'M-3 -6H-7Q-11 -6 -11 -2V8H-3V0H-10 M11 -6H7Q3 -6 3 -2V8H11V0H4' },
+  'uber-fare': { Art: UberFareArt, ink: '#ffd487', name: 'M-10 4V-2L-7 -8Q-6 -10 -4 -10H4Q6 -10 7 -8L10 -2V5H-10ZM-10 -2H10M-10 4V9M10 4V9M-6 2H-4M4 2H6', foot: 'M-9 -3A9 9 0 1 1 9 -3Q9 2 0 12Q-9 2 -9 -3ZM3 -3A3 3 0 1 1 -3 -3A3 3 0 1 1 3 -3' },
+};
+const design = covers[project.id as keyof typeof covers];
+const words = project.cover;
+if (!design || !words) throw new Error(`"${project.name}" needs either a screenshot in "images", or a "cover" in content/projects.yaml and a drawing in src/components/ProjectCover.astro.`);
+const { Art } = design;
+---
+<figure class="pf-cover" data-cover={project.id} style={`--pf-ink:${design.ink}`}>
+  <Art uid={uid} />
+  <figcaption>
+    <span class="pf-name"><svg viewBox="-15 -15 30 30" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><path d={design.name} fill="none" stroke={design.ink} stroke-width="2.2" /></svg>{words.name}</span>
+    <span class="pf-key"><strong>{words.figure}</strong>{words.caption}</span>
+    <span class="pf-foot"><svg viewBox="-15 -15 30 30" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><path d={design.foot} fill="none" stroke={design.ink} stroke-width="2.2" /></svg>{words.note}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .pf-cover { container-type:inline-size; position:relative; isolation:isolate; display:block; aspect-ratio:640/344; margin:0; width:100%; min-width:0; overflow:hidden; border-radius:clamp(10px,1.3vw,18px); background:#071831; font-family:system-ui,-apple-system,sans-serif; -webkit-font-smoothing:auto; }
+  .pf-cover > :global(svg) { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  figcaption { position:absolute; inset:0; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; color:white; padding:5.2cqw 5.35cqw 5.8cqw; line-height:1.2; text-align:left; }
+  figcaption svg { width:1.06em; height:1.06em; flex:none; fill:none; }
+  .pf-name,.pf-foot { display:flex; align-items:center; gap:.45em; }
+  .pf-name { font-weight:680; letter-spacing:-.03em; font-size:4.55cqw; }
+  .pf-key { color:#e0efff; font-size:4cqw; line-height:1.3; display:grid; gap:.9cqw; font-weight:500; letter-spacing:-.02em; padding-bottom:1.2cqw; }
+  .pf-key strong { font-size:12.25cqw; line-height:1; color:#fff; letter-spacing:-.046em; font-weight:690; }
+  .pf-foot { color:var(--pf-ink); font-size:max(12px,3.5cqw); font-weight:550; letter-spacing:-.015em; }
+  @container (max-width:360px) { figcaption { padding:4.5cqw; } .pf-key { font-size:4.2cqw; } .pf-name { font-size:4.95cqw; } .pf-foot { font-size:max(11px,3.75cqw); } }
+</style>

@@ -1,0 +1,28 @@
+# The first photo opens with the page. The rest appear in order.
+#
+# To add one:
+#   1. Put the photo in photo-inbox/homepage/ and run:  npm run photos
+#   2. Add an entry below.
+#
+# focus        = the part of the photo to keep in view on phones (left-right %, top-bottom %)
+# focusWide    = the same, for laptops and desktops
+# tallZoom     = how far to zoom in on phones and upright tablets, anchored at the top (1 to 2)
+# closeCrop    = bring a full-length photo closer on all screens
+
+firstPhotoSeconds: 8
+otherPhotoSeconds: 5
+
+photos:
+  - file: ocean-view.webp
+    caption: By the ocean
+    alt: Dushyant in a blue shirt and cap, leaning against a railing overlooking the ocean
+    focus: 54% 0%
+    focusWide: 52% 39%
+    tallZoom: 1.66
+
+  - file: marina-view.webp
+    caption: At the marina
+    alt: Dushyant on a dock at the marina, with boats and a Ferris wheel behind him
+    focus: 47% 0%
+    focusWide: 50% 59%
+    tallZoom: 1.5

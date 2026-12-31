@@ -1,0 +1,73 @@
+---
+import { content } from '../lib/content';
+import { buildKnowledge } from '../lib/ask/knowledge';
+import Icon from './Icon.astro';
+const knowledge = buildKnowledge(content);
+---
+<div class="corner" data-corner>
+  <button class="up" type="button" aria-label="Back to top" data-top><Icon name="bx:up-arrow-alt" /></button>
+  <button class="launch" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="ask" aria-label="Ask Dushyant" data-ask-open><Icon name="bx:message-rounded-dots" /><span>Ask Dushyant</span></button>
+</div>
+
+<div class="ask" id="ask" role="dialog" aria-labelledby="ask-title" data-ask hidden>
+  <div class="top">
+    <div><h2 id="ask-title">Ask Dushyant</h2><p>Searches my portfolio and résumé without AI.</p></div>
+    <button type="button" class="restart" data-ask-clear>Start over</button>
+    <button type="button" class="close" aria-label="Close" data-ask-close><Icon name="bx:x" /></button>
+  </div>
+  <div class="log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation" data-ask-log></div>
+  <form data-ask-form>
+    <label class="sr-only" for="ask-input">Your question</label>
+    <input id="ask-input" type="text" autocomplete="off" maxlength="200" placeholder="Ask about my work" enterkeyhint="send" />
+    <button type="submit" aria-label="Send"><Icon name="bx:send" /></button>
+  </form>
+</div>
+<script is:inline type="application/json" id="ask-data" set:html={JSON.stringify(knowledge).replace(/</g, '\\u003c')} />
+
+<style>
+  .corner { position: fixed; right: calc(20px + env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 40; display: flex; gap: 10px; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 0.35s, transform 0.35s var(--ease), visibility 0s 0.35s; }
+  .corner:global(.show) { opacity: 1; visibility: visible; transform: none; transition: opacity 0.35s, transform 0.35s var(--ease); }
+  .up { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--accent-ink); font-size: 26px; box-shadow: 0 1px 10px rgba(5, 13, 24, 0.22); transition: background 0.25s, color 0.25s; }
+  .up:hover { background: var(--accent-ink); color: #fff; }
+  .launch { display: flex; align-items: center; gap: 9px; height: 48px; padding: 0 22px 0 18px; border-radius: 50px; background: var(--accent-ink); color: #fff; font-size: 15px; font-weight: 600; box-shadow: 0 1px 10px rgba(5, 13, 24, 0.22); transition: background 0.25s; }
+  .launch:hover { background: #084f75; }
+  .launch :global(.icon) { font-size: 22px; }
+
+  @media(min-width:1200px) {
+    .launch { display:none; }
+    .corner { right:10px; bottom:16px; }
+    .up { width:42px; height:42px; font-size:23px; }
+  }
+  .ask { border-radius:18px; overflow:hidden; position: fixed; right: 20px; bottom: 20px; z-index: 70; display: flex; flex-direction: column; width: 392px; height: min(600px, calc(100vh - 40px)); background: #fff; box-shadow: 0 10px 44px rgba(5, 13, 24, 0.3); animation: rise 0.35s var(--ease); }
+  .top { display: flex; align-items: center; gap: 4px; padding: 14px 8px 14px 20px; background: var(--deep); color: #fff; }
+  .top > div { flex: 1; min-width: 0; }
+  h2 { font-size: 18px; }
+  .top p { font-size: 13px; line-height: 1.4; color: #b5bac6; }
+  .restart { min-height: 44px; padding: 0 8px; font-size: 13.5px; color: #cfd4de; }
+  .restart:hover { color: #fff; text-decoration: underline; }
+  .close:hover { background: #212431; }
+  .log { flex: 1; min-height: 0; padding: 20px; overflow-y: auto; overscroll-behavior: contain; font-size: 15px; line-height: 1.6; }
+  .log:focus-visible { outline-offset: -3px; }
+  .log :global(.q) { width: fit-content; max-width: 85%; margin: 20px 0 12px auto; padding: 8px 14px; border-radius: 16px 16px 3px 16px; background: var(--accent-ink); color: #fff; }
+  .log :global(.a) { animation: rise 0.3s var(--ease); }
+  .log :global(.a ul) { display: grid; gap: 7px; margin-top: 8px; }
+  .log :global(.a li) { position: relative; padding-left: 16px; }
+  .log :global(.a li::before) { content: ""; position: absolute; left: 1px; top: 0.66em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .log :global(.links) { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 6px; }
+  .log :global(.links a) { display: inline-flex; align-items: center; min-height: 34px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .log :global(.next) { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .log :global(.next button) { min-height: 38px; padding: 6px 14px; border: 1px solid #9fb6cf; border-radius: 50px; font-size: 14px; line-height: 1.35; color: var(--navy); text-align: left; transition: background 0.2s, border-color 0.2s; }
+  .log :global(.next button:hover) { background: var(--tint); border-color: var(--accent-ink); }
+  form { display: flex; gap: 8px; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+  input { flex: 1; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid #8a9bb1; border-radius: 3px; font: inherit; font-size: 16px; color: inherit; background: #fff; }
+  input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+  form button { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: var(--accent-ink); color: #fff; font-size: 21px; }
+  form button:hover { background: #084f75; }
+  @media (max-width: 600px) {
+    .ask { border-radius:0; inset: 0; width: 100%; height: 100dvh; }
+    .top { padding-top: calc(12px + env(safe-area-inset-top)); }
+    .corner { right: calc(14px + env(safe-area-inset-right)); bottom: calc(14px + env(safe-area-inset-bottom)); }
+    .launch,.up { padding:0; width:44px; height:44px; justify-content:center; }
+    .launch span { display:none; }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { content } from '../lib/content';
+const { counters } = content.site;
+---
+<section class="counters" aria-label="Results at a glance">
+  <ul class="wrap">
+    {counters.map((c, i) => (
+      <li class="reveal" style={`--i:${i}`}>
+        <p class="num">{c.prefix}{c.value}{c.suffix}</p>
+        <p class="label">{c.label}</p>
+        <p class="source">{c.link ? <a href={c.link} aria-label={`${c.source}, details for ${c.label}`}>{c.source}<Icon name="bx:link" /></a> : c.source}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .counters { padding-block:clamp(38px,4vw,56px); background:#0c2743; color:white; }
+  ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 20px; }
+  .num { color:var(--sky); font:400 clamp(40px,4.4vw,58px)/1 var(--display); letter-spacing:-.025em; font-variant-numeric:lining-nums tabular-nums; }
+  .label { margin-top:12px; font-size:clamp(14px,1.12vw,16px); font-weight:600; line-height:1.45; }
+  .source { color:#b7cce2; margin-top:4px; font-size:13px; line-height:1.5; }
+  .source a { color:#c2e6ff; display:inline-flex; align-items:center; gap:6px; min-height:44px; font-weight:540; }
+  .source a:hover { color:white; }
+  .source :global(svg) { color:var(--sky); font-size:14px; }
+  @media(min-width:880px) {
+    ul { grid-template-columns:repeat(4,1fr); gap:0; }
+    li { padding-right:16px; }
+    li + li { padding-left:clamp(15px,2.1vw,32px); border-left:1px solid #ffffff30; }
+    li:last-child { padding-right:0; }
+  }
+</style>

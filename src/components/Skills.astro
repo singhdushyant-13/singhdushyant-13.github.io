@@ -1,0 +1,54 @@
+---
+import { content } from '../lib/content';
+import { usedIn } from '../lib/schema';
+import Icon from './Icon.astro';
+---
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <h2 class="title" id="skills-title">Skills</h2>
+    <p class="intro">Choose a skill to see where it fits in my work.</p>
+    {content.skills.map((g) => (
+      <div class="group reveal" data-skills>
+        <div class="head"><h3>{g.group}</h3><p class="where" role="status" data-where></p></div>
+        <ul>
+          {g.skills.map((s) => {
+            const used = usedIn(content, s.name);
+            const text = [s.detail && `Includes ${s.detail.charAt(0).toLowerCase() === s.detail.charAt(0) || /^[A-Z]{2}/.test(s.detail) || s.detail.includes('/') ? s.detail : s.detail.charAt(0).toLowerCase() + s.detail.slice(1)}.`, s.note || (used.length ? `Used in ${used.join(', ')}.` : 'Listed on my résumé.')].filter(Boolean).join(' ');
+            return <li><button type="button" aria-pressed="false" data-skill={`${s.name}: ${text}`}><span class="logo"><Icon name={s.icon} class={s.icon.startsWith('bx:') ? 'idea' : undefined} /></span><span>{s.name}</span></button></li>;
+          })}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .intro { margin: -14px 0 24px; color:var(--muted); }
+  .group + .group { margin-top: 22px; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 28px; min-height: 28px; margin-bottom: 4px; padding-block: 10px; }
+  /* Stays in view while a tall group scrolls, so the answer is never off screen */
+  .head { position: sticky; top: 0; z-index: 1; background: white; border-bottom:1px solid var(--line); margin-bottom:12px; }
+  h3 { font-size: 19px; color: var(--navy); }
+  .where { flex: 1 1 320px; font-size: 15px; color: var(--accent-ink); }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 8px; margin-inline: -10px; }
+  button { display: flex; flex-direction: column; align-items: center; gap: 11px; width: 100%; min-height: 106px; padding: 18px 6px 12px; font-size: 14px; line-height: 1.35; border-radius:8px; text-align: center; border-bottom: 2px solid transparent; transition: background 0.25s, border-color 0.25s; }
+  /* Every logo sits in the same box and gets about the same area, whatever its shape */
+  .logo { --size:36px; display:grid; place-items:center; height:42px; width:100%; }
+  .logo :global(.icon) { width:min(calc(var(--size) * var(--wide)), 84px); height:auto; color:var(--navy); transition: transform 0.35s var(--ease); }
+  .logo :global(img.icon) { width:min(96%, 88px); }
+  .logo :global(.idea) { color:var(--accent-ink); }
+  button[aria-pressed="true"] { background: var(--tint); border-bottom-color: var(--accent); box-shadow:0 4px 16px #09294a0f; }
+  button[aria-pressed="true"] :global(.icon) { transform: translateY(-3px); }
+  @media(max-width:1199px) { .head { top:calc(var(--bar) + env(safe-area-inset-top)); } }
+  @media(min-width:601px) and (max-width:900px) { ul { grid-template-columns:repeat(auto-fill, minmax(106px, 1fr)); } }
+  @media(max-width:600px) {
+    ul { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-inline:-5px; }
+    .where { flex-basis:100%; font-size:13px; min-height:2.8em; line-height:1.4; }
+    /* The line sits under the name, so the space kept for the answer doesn't look like a gap */
+    .head { min-height:76px; border-bottom:0; margin-bottom:0; padding-bottom:2px; }
+    h3 { flex:1 0 100%; padding-bottom:8px; border-bottom:1px solid var(--line); }
+    .where { padding-top:4px; }
+    button { font-size:13px; padding:12px 3px 8px; min-height:92px; }
+    .logo { --size:31px; height:36px; }
+  }
+</style>

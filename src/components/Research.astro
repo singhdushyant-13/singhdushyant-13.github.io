@@ -1,0 +1,57 @@
+---
+import { content } from '../lib/content';
+import ReviewExample from './ReviewExample.astro';
+const { papers, projects } = content.research;
+---
+<section class="section" id="research" aria-labelledby="research-title">
+  <div class="wrap">
+    <h2 class="title" id="research-title">Research</h2>
+    {projects.map((r) => (
+      <article class="study" id={r.id} aria-labelledby={`${r.id}-title`}>
+        <div class:list={['cols', { solo: r.id !== 'mrm-bench' }]}>
+          <div class="reveal">
+            <p class="overline">{r.field}</p>
+            <h3 id={`${r.id}-title`}>{r.title}</h3>
+            <h4>Research question</h4>
+            <p class="question">{r.question}</p>
+            <h4>Method</h4>
+            <p class="method">{r.method}</p>
+            <dl>{r.figures.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+          </div>
+          {r.id === 'mrm-bench' && <ReviewExample />}
+        </div>
+      </article>
+    ))}
+    {papers.map((p) => (
+      <article class="paper reveal" id={`paper-${p.id}`}>
+        <p class="status"><strong>{p.status}</strong> · {p.year} · {p.role}</p>
+        <h3>{p.title}</h3>
+        <p>{p.venueText} <a href={p.venueUrl} target="_blank" rel="noopener"><em>{p.venue}</em></a> ({p.publisher}). {p.summary}</p>
+        <p class="byline">{p.authors.map((a, i) => <Fragment>{i > 0 && (i === p.authors.length - 1 ? ', & ' : ', ')}{a === p.me ? <strong>{a}</strong> : a}</Fragment>)}{p.otherAuthors && `, ${p.otherAuthors}`}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .study { container-type:inline-size; scroll-margin-top:32px; color:#0a2c4c; }
+  .cols { display:grid; gap:clamp(24px,4cqw,56px); align-items:center; }
+  .overline { color:#076996; letter-spacing:.125em; font-weight:700; font-size:13px; line-height:1.58; text-transform:uppercase; }
+  h3 { font:400 clamp(34px,3.5vw,48px)/1.1 var(--display); margin-block:10px 14px; color:#0b2841; letter-spacing:-.022em; }
+  h4 { font:680 13px/1.5 var(--body); color:var(--accent-ink); }
+  .question { margin-top:3px; font-weight:620; font-size:clamp(18px,1.6vw,21px); line-height:1.42; letter-spacing:-.018em; text-wrap:pretty; }
+  .method { margin:3px 0 22px; color:#384f65; line-height:1.6; }
+  .question + h4 { margin-top:14px; }
+  dl { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; padding-top:18px; border-top:1px solid #c5d5e5; }
+  dl div { display:flex; flex-direction:column-reverse; justify-content:flex-end; gap:4px; }
+  dd { font:400 clamp(32px,3vw,42px)/1.1 var(--display); font-variant-numeric:lining-nums; letter-spacing:-.02em; color:#0b2841; }
+  dt { max-width:13ch; color:#425b70; font-weight:500; font-size:14px; line-height:1.35; }
+  .paper { margin-top:clamp(28px,3vw,44px); padding-top:26px; border-top:1px solid #c5d5e5; color:#435a70; }
+  .paper h3 { font-size:clamp(23px,2.1vw,29px); line-height:1.22; margin:6px 0 8px; letter-spacing:-.015em; }
+  .status { font-size:14px; }
+  .status strong { color:#076996; font-weight:700; }
+  .paper a { text-decoration:underline; text-underline-offset:3px; }
+  .byline { margin-top:6px; font-size:15px; }
+  .byline strong { color:#0a2c4c; }
+  @container (min-width:760px) { .cols:not(.solo) { grid-template-columns:minmax(0,1fr) minmax(0,1.07fr); } }
+</style>

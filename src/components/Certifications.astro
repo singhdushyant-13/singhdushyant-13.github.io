@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import { content } from '../lib/content';
+import { image } from '../lib/images';
+import Icon from './Icon.astro';
+const list = content.certifications;
+const single = list.length === 1;
+---
+<section class="section tint" id="certifications" aria-labelledby="certifications-title">
+  <div class="wrap">
+    <h2 class="title" id="certifications-title">Certifications</h2>
+    <ul class:list={[single ? 'single' : 'many']}>
+      {list.map((c, i) => (
+        <li class:list={['reveal', { pictured: c.image }]} style={`--i:${i % 3}`}>
+          {c.image && (
+            <button type="button" class="view" data-zoom="certificates" data-full={image('certificates', c.image).src} data-label={c.name} aria-label={`View the ${c.name} certificate`}>
+              <Image src={image('certificates', c.image)} alt={`${c.name} certificate`} widths={[480, 800, 1200]} sizes="(min-width: 1000px) 520px, 92vw" loading="lazy" />
+            </button>
+          )}
+          {!c.image && c.issuer === 'IBM' && <div class="mark" aria-hidden="true"><Icon name="simple-icons:ibm" /></div>}
+          <div>
+            <h3>{c.name}</h3>
+            <p class="issuer">Issued by {c.issuer}</p>
+            <p>{c.description}</p>
+            {c.verifyUrl && <p class="verify"><a class="btn ghost" href={c.verifyUrl} target="_blank" rel="noopener">Verify certificate<Icon name="bx:link-external" /></a></p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  h3 { font-size: 21px; color: var(--navy); }
+  .single h3 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 2.5vw, 31px); }
+  .single li { max-width: 910px; }
+  .mark { display:grid; place-items:center; width:106px; height:80px; background:#edf4ff; color:#0a52bf; border-radius:12px; font-size:70px; }
+  li:has(.mark) { display:flex; flex-wrap:wrap; gap:20px 36px; align-items:center; }
+  li:has(.mark) div:last-child { flex:1 1 370px; }
+  @media(max-width:560px) { .mark { width:80px; height:60px; font-size:53px; } }
+  .issuer { margin: 4px 0 10px; color: var(--muted); }
+  .verify { margin-top: 20px; }
+  .view { display: block; width: 100%; overflow: hidden; border: 1px solid var(--line); cursor: zoom-in; }
+  .view img { width: 100%; transition: transform 0.7s var(--ease); }
+  .view:hover img { transform: scale(1.03); }
+  .many { display: grid; gap: 40px 30px; }
+  .many .view { margin-bottom: 16px; aspect-ratio: 4 / 3; background: var(--tint); }
+  .many .view img { height: 100%; object-fit: contain; }
+  .single .pictured { display: grid; gap: 28px; max-width: none; }
+  @media (min-width: 640px) { .many { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 900px) { .single .pictured { grid-template-columns: 1.1fr 1fr; gap: 52px; align-items: center; } }
+  @media (min-width: 1000px) { .many { grid-template-columns: repeat(3, 1fr); } }
+</style>

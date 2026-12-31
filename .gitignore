@@ -1,0 +1,33 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+.DS_Store
+.env*
+.claude/
+
+# Full-size originals and private files stay on your computer
+photo-inbox/
+/*.jpg
+/*.jpeg
+/*.png
+/*.heic
+/*.HEIC
+/*.JPG
+/*.pdf
+/*.mp4
+/*.mov
+
+# Screenshots for review
+previews/
+
+# Private working notes
+/Claude-Code-Portfolio-Prompt.txt
+/Portfolio-Figures.html
+
+# Personal photos that the site doesn't use. They stay on this computer.
+/images/homepage/miami-city.jpg
+/images/homepage/miami-marina.jpg
+/images/homepage/ocean-portrait.jpg
+/images/profile/dushyant.jpg

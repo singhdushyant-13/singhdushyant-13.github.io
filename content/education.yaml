@@ -1,0 +1,15 @@
+- id: ms
+  degree: M.S. in Data Science
+  school: University of North Texas
+  location: Denton, TX
+  dates: Expected May 2027
+  coursework: [Machine Learning, NLP, Generative AI, Prompt Engineering, Probability & Statistics]
+  aliases: [masters, master, ms, m s, unt, university of north texas, graduate school, grad school]
+
+- id: btech
+  degree: B.Tech in Computer Science & Engineering
+  school: Technocrats Institute of Technology Excellence
+  location: India
+  dates: 2021 – 2025
+  coursework: []
+  aliases: [btech, b tech, bachelor, bachelors, undergrad, undergraduate, technocrats, tit]

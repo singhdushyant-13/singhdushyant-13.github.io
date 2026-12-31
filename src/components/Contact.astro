@@ -1,0 +1,89 @@
+---
+import { content } from '../lib/content';
+import Icon from './Icon.astro';
+import { composeLinks } from '../lib/email';
+const { site } = content;
+const { gmail, outlook } = composeLinks(site.email);
+const handle = (url: string) => url.replace(/\/$/, '').split('/').pop();
+const map = `https://www.google.com/maps?q=${encodeURIComponent(site.location)}&z=11&output=embed`;
+---
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 class="title" id="contact-title">Contact</h2>
+    <div class="cols">
+      <div class="reveal">
+        <p class="intro"><strong>{site.availability}</strong> I’m interested in {site.availabilityAreas} roles.</p>
+        {!site.contactFormUrl && (
+          <div class="email-actions">
+            <a class="btn" href={gmail} target="_blank" rel="noopener noreferrer" data-compose><Icon name="bx:send" />Send me an email</a>
+            <noscript><a href={outlook} target="_blank" rel="noopener noreferrer">Open Outlook</a></noscript>
+          </div>
+        )}
+        <ul>
+          <li><Icon name="bx:envelope" /><div><h3>Email</h3><a href={`mailto:${site.email}`}>{site.email}</a></div></li>
+          <li><Icon name="bxl:linkedin" /><div><h3>LinkedIn</h3><a href={site.linkedin} target="_blank" rel="noopener">{site.name}<Icon name="bx:link-external" /></a></div></li>
+          <li><Icon name="bxl:github" /><div><h3>GitHub</h3><a href={site.github} target="_blank" rel="noopener">@{handle(site.github)}<Icon name="bx:link-external" /></a></div></li>
+        </ul>
+        {site.contactFormUrl && <iframe class="small" src={map} title={`Map of ${site.location}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>}
+      </div>
+      {site.contactFormUrl ? (
+        <form class="reveal" style="--i:1" action={site.contactFormUrl} method="post" data-form data-email={site.email} novalidate>
+          <div class="pair">
+            <p><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required maxlength="100" /><span class="err" id="f-name-err"></span></p>
+            <p><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" /><span class="err" id="f-email-err"></span></p>
+          </div>
+          <p><label for="f-subject">Subject</label><input id="f-subject" name="subject" required maxlength="150" /><span class="err" id="f-subject-err"></span></p>
+          <p><label for="f-message">Message</label><textarea id="f-message" name="message" rows="7" required maxlength="5000"></textarea><span class="err" id="f-message-err"></span></p>
+          <p class="trap" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input id="f-gotcha" name="_gotcha" tabindex="-1" autocomplete="off" /></p>
+          <button class="btn" type="submit"><Icon name="bx:send" />Send message</button>
+          <p class="status" role="status" data-form-status></p>
+        </form>
+      ) : (
+        <figure class="reveal" style="--i:1">
+          <iframe src={map} title={`Map of ${site.location}`} loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <figcaption><Icon name="bx:map" />{site.location}<a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.location)}`} target="_blank" rel="noopener">Open map<Icon name="bx:link-external"/></a></figcaption>
+        </figure>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  #contact { background:#0d263f; color:white; }
+  .title { color:#fff; }
+  .title::after { background:var(--sky); }
+  .cols { display:grid; gap:36px; }
+  .intro { color:#d3e2f3; font-size:16px; line-height:1.6; }
+  .intro strong { display:block; margin-bottom:12px; color:#fff; font:650 clamp(21px,2.2vw,28px)/1.35 var(--heading); letter-spacing:-.015em; text-wrap:balance; font-variant-numeric:lining-nums; }
+  .email-actions { margin:24px 0 30px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .email-actions .btn { background:var(--sky); color:#071b31; border-color:transparent; min-height:48px; }
+  .email-actions .btn:hover { background:#b3ecff; }
+  .reveal a:not(.btn) { color:#e4f4ff; overflow-wrap:anywhere; }
+  ul { display:grid; gap:14px; margin-top:24px; }
+  li { display:flex; gap:13px; align-items:center; }
+  li > :global(svg),figcaption > :global(svg) { color:var(--sky); font-size:22px; }
+  h3 { font-size:12px; color:#b3c9df; font-family:var(--body); font-weight:500; }
+  li a { font-size:15px; font-weight:600; }
+  a:not(.btn) :global(svg) { font-size:14px; margin-left:6px; color:var(--sky); }
+  figure { display:flex; flex-direction:column; gap:13px; }
+  iframe { display:block; width:100%; min-height:290px; border:0; background:#e2edf4; border-radius:12px; flex:1; }
+  iframe.small { height:220px; min-height:0; margin-top:24px; }
+  figcaption { display:flex; align-items:center; gap:9px; font-size:15px; }
+  figcaption a { margin-left:auto; font-size:14px; }
+  @media(max-width:640px) { iframe { min-height:215px; } }
+  @media(max-width:365px) { figcaption { font-size:13px; gap:4px; } figcaption a { font-size:12px; } }
+  form { background:#fff; border-radius:14px; padding:clamp(18px,3vw,32px); color:var(--ink); display: grid; gap: 18px; align-content: start; }
+  .pair { display: grid; gap: 18px; }
+  label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 15px; }
+  input, textarea { display: block; width: 100%; padding: 11px 13px; border: 1px solid #8a9bb1; border-radius: 3px; background: #fff; color: inherit; font: inherit; font-size: 16px; }
+  textarea { resize: vertical; }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+  [aria-invalid="true"] { border-color: #b3261e; }
+  .err { display: block; font-size: 14px; color: #b3261e; }
+  .trap { position: absolute; left: -9999px; }
+  form .btn { justify-self: start; }
+  form .btn:disabled { opacity: 0.6; cursor: default; }
+  .status:empty { display: none; }
+  @media (min-width: 640px) { .pair { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) { .cols { grid-template-columns: 1fr 1.04fr; gap: clamp(40px,5vw,74px); } }
+</style>

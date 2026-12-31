@@ -1,0 +1,53 @@
+# Papers and research projects.
+# When a paper's status changes, update the four lines from "status" to "copyAnswer" here,
+# and the matching line in timeline.yaml. Never write "Published" before it is.
+
+papers:
+  - id: rejection-to-repair
+    title: "From Rejection to Repair: What Verdict Accuracy Misses in AI Code Review"
+    summary: >-
+      The study asks whether a reviewer that correctly rejects code can also explain
+      what went wrong.
+    # Only the people who agreed to be named here are listed. "otherAuthors" says that there are more.
+    # Once everyone agrees, list all the names in order and delete the "otherAuthors" line.
+    authors: ["Singh, D. P."]
+    otherAuthors: with two coauthors
+    me: "Singh, D. P."
+    role: First author
+    year: 2026
+    status: Manuscript submitted
+    # Shown before the journal's name
+    venueText: Submitted to
+    # What Ask Dushyant says about the paper's status, and about reading a copy
+    statusAnswer: The manuscript has been submitted to Information & Management (Elsevier). It hasn't been published, and I'll update this site if its status changes.
+    copyAnswer: There's no public copy yet, because the manuscript is submitted and not published. Email me if you'd like to discuss it.
+    venue: Information & Management
+    publisher: Elsevier
+    venueUrl: https://www.sciencedirect.com/science/journal/03787206
+    aliases: [paper, papers, manuscript, coauthor, coauthors, co author, co authors, first author, peer reviewed, publication, publications, published, publish, journal, article, code review, rejection to repair, verdict accuracy, information & management, elsevier]
+
+projects:
+  - id: mrm-bench
+    title: MRM-Bench
+    field: LLM evaluation · Credit risk
+    question: Can an AI reviewer spot when the same code is correct under one lending rule and wrong under another?
+    method: >-
+      I built a benchmark that changes the rules a credit risk model must follow. I used executable
+      tests to check whether each reviewer’s explanation matched what the code actually did.
+    # Study counts. They are not accuracy or success rates.
+    figures:
+      - { value: "960", label: LLM reviews evaluated }
+      - { value: "96", label: Benchmark variations }
+      - { value: "8", label: Defect families }
+    # The lines below are used by Ask Dushyant and the skill links
+    subtitle: Benchmark for LLM agents reviewing credit-risk models
+    summary: I tested whether AI reviewers could identify and explain errors across 96 variations of credit risk models.
+    built:
+      - Built a benchmark that compares an AI reviewer’s judgment with the behavior of a credit risk model under a stated set of assumptions.
+      - Created 96 benchmark variations across eight defect families.
+      - Used executable tests to check the reviewers’ claims against the model code.
+    results:
+      - Evaluated 960 LLM reviews.
+    tools: [LLM Evaluation]
+    linkNote: There’s no public link to the benchmark, but you can try an illustrative loan example on this site.
+    aliases: [mrm bench, mrmbench, mrm, credit risk, credit risk benchmark, model risk]

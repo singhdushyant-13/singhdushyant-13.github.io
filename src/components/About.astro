@@ -1,0 +1,48 @@
+---
+import { content, rich } from '../lib/content';
+import Icon from './Icon.astro';
+
+const { site, skills } = content;
+const all = skills.flatMap((g) => g.skills);
+const tools = site.topTools.map((name) => all.find((s) => s.name === name)!);
+---
+<section class="section tint" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <h2 class="title" id="about-title">About</h2>
+    <div class="cols">
+      <div class="bio reveal">
+        {site.about.map((p) => <p set:html={rich(p)} />)}
+        <p class="open"><Icon name="bx:calendar-event"/>{site.availability}</p>
+      </div>
+      <dl class="reveal" style="--i:1">
+        {site.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+        <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+      </dl>
+    </div>
+    <div class="stack reveal">
+      <h3 class="kicker">Core tools</h3>
+      <ul class="tools">{tools.map((t) => <li><Icon name={t.icon} />{t.name}</li>)}</ul>
+    </div>
+  </div>
+</section>
+<style>
+  .cols { display:grid; gap:32px; }
+  .bio { display:grid; align-content:start; gap:16px; font-size:clamp(16px,1.24vw,18px); line-height:1.72; }
+  .bio p:first-child { color:var(--navy); font-size:clamp(19px,1.5vw,22px); line-height:1.52; letter-spacing:-.016em; }
+  .open { display:flex; gap:10px; color:var(--accent-ink); font-size:15px; font-weight:650; line-height:1.6; }
+  .open :global(svg) { font-size:19px; margin-top:2px; }
+  dl { align-self:start; display:grid; gap:0; }
+  dl div { display:grid; grid-template-columns:minmax(78px,28%) minmax(0,1fr); gap:10px; align-items:baseline; padding:13px 0; border-bottom:1px solid var(--line); font-size:15px; line-height:1.5; }
+  dl div:first-child { padding-top:2px; }
+  dl div:last-child { border-bottom:0; }
+  dt { color:var(--muted); font-size:13px; font-weight:540; }
+  dd { color:var(--navy); font-weight:600; }
+  .stack { margin-top:36px; border-top:1px solid var(--line); padding-top:26px; display:flex; flex-wrap:wrap; align-items:center; gap:18px 32px; }
+  .tools { display:flex; flex:1 1 620px; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
+  .tools li { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:550; }
+  .tools :global(.icon) { font-size:21px; color:var(--navy); }
+  @media(min-width:930px) { .cols { grid-template-columns:1.33fr 1fr; gap:clamp(42px,5vw,76px); } }
+  @media(max-width:850px) { .tools { display:grid; grid-template-columns:repeat(4,1fr); gap:18px 12px; } }
+  @media(max-width:570px) { .tools { grid-template-columns:repeat(2,1fr); } .stack { margin-top:21px; } }
+  @media(max-width:370px) { dl div { grid-template-columns:1fr; gap:3px; } }
+</style>

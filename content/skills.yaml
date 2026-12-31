@@ -1,0 +1,51 @@
+# Skill groups. "Used in" is worked out automatically from the tools listed in
+# projects.yaml and experience.yaml, so a skill only claims what those files say.
+#
+# icon: set:name from https://icon-sets.iconify.design (logos, devicon, simple-icons, vscode-icons, bx),
+# or local:name for a file in src/icons/. "bx" icons are for ideas and formats that have no logo.
+
+- group: Programming & Machine Learning
+  skills:
+    - { name: Python, icon: "logos:python" }
+    - { name: SQL, icon: "bx:data", aliases: [sql queries] }
+    - { name: pandas, icon: "devicon:pandas" }
+    - { name: NumPy, icon: "devicon:numpy" }
+    - { name: scikit-learn, icon: "local:scikit-learn", aliases: [sklearn, scikit learn, scikit] }
+    - { name: XGBoost, icon: "local:xgboost", aliases: [xg boost, gradient boosting] }
+
+- group: GenAI & LLM Systems
+  skills:
+    - { name: LangGraph, icon: "local:langgraph", aliases: [lang graph] }
+    - { name: LangChain, icon: "local:langchain", aliases: [lang chain] }
+    - { name: RAG, icon: "bx:file-find", aliases: [retrieval augmented generation, retrieval-augmented generation, retrieval] }
+    - { name: Multi-Agent Systems, icon: "bx:sitemap", aliases: [multi agent, multi-agent, agents, agentic, ai agents] }
+    - { name: LLM Evaluation, icon: "bx:check-double", detail: "Golden sets, adversarial testing", aliases: [llm evals, evals, evaluation, evaluating llms, golden sets, adversarial testing, benchmarking] }
+    - { name: Langfuse, icon: "logos:langfuse-icon", aliases: [lang fuse] }
+    - { name: llama.cpp, icon: "local:llama-cpp", aliases: [llama cpp, llamacpp, quantized model, quantization] }
+    - { name: GGUF, icon: "bx:file-blank" }
+
+- group: Applications & Data Stores
+  skills:
+    - { name: FastAPI, icon: "logos:fastapi-icon", aliases: [fast api] }
+    - { name: Flask, icon: "local:flask" }
+    - { name: Next.js, icon: "logos:nextjs-icon", aliases: [nextjs, next js] }
+    - { name: OAuth 2.0, icon: "logos:oauth", aliases: [oauth, oauth2] }
+    - { name: ChromaDB, icon: "logos:chroma", aliases: [chroma, chroma db, vector database, vector databases, vector db, vector store, vector search] }
+    - { name: Pinecone, icon: "logos:pinecone-icon", aliases: [vector database, vector databases, vector db, vector store, vector search] }
+    - { name: Qdrant, icon: "logos:qdrant-icon", aliases: [vector database, vector databases, vector db, vector store, vector search] }
+
+- group: Cloud & Infrastructure
+  skills:
+    - { name: AWS, icon: "logos:aws", detail: "ECS/Fargate, SageMaker, S3", aliases: [amazon web services, ecs, fargate, sagemaker, s3] }
+    # "note" replaces "used in" for a skill with no finished work behind it yet. Remove it once there is some.
+    - { name: Microsoft Azure, icon: "logos:microsoft-azure", aliases: [azure, microsoft cloud], note: "Part of the expected work in my incoming Freeport-McMoRan internship, Summer 2027." }
+    - { name: Docker, icon: "logos:docker-icon", aliases: [containers] }
+    - { name: GitHub Actions, icon: "logos:github-actions", aliases: [ci cd, ci/cd, continuous integration, git] }
+
+- group: Analytics & Business Tools
+  skills:
+    - { name: Power BI, icon: "logos:microsoft-power-bi", aliases: [powerbi, power-bi] }
+    - { name: Tableau, icon: "logos:tableau-icon" }
+    - { name: Excel, icon: "local:excel", aliases: [microsoft excel, spreadsheets] }
+    - { name: ServiceNow APIs, icon: "devicon:servicenow", aliases: [servicenow, service now] }
+    - { name: SharePoint, icon: "local:sharepoint", aliases: [share point] }

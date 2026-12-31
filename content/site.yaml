@@ -1,0 +1,67 @@
+# Your name, titles, links and About text.
+# Save this file and the site updates. Keep the spacing at the start of each line.
+
+name: Dushyant Pratap Singh
+initials: DPS
+
+introduction: I build AI study tools and test whether AI reviewers can spot errors in credit risk models.
+
+# Each role gets a turn on the homepage.
+titles:
+  - Data Scientist
+  - Machine Learning Engineer
+  - Generative AI Developer
+  - Data Analyst
+
+# Put a photo in images/profile/ and write its file name here, e.g. profilePhoto: headshot.jpg
+# While this is empty, the sidebar shows your initials.
+profilePhoto: dushyant-portrait.webp
+# Photo focus in the circle (horizontal and vertical percentages)
+profilePhotoFocus: 50% 50%
+# Set this to 1 for an already cropped photo.
+profilePhotoZoom: 1
+
+availability: Available for full-time opportunities starting September 2027.
+# The short version shown at the top of the homepage
+availabilityShort: Available full-time from September 2027
+availabilityAreas: data science, machine learning, generative AI and analytics
+
+email: dps170990@gmail.com
+linkedin: https://linkedin.com/in/dushyant-13-pratap-singh
+github: https://github.com/singhdushyant-13
+location: Denton, Texas
+
+# The public copy of your resume, in the public/ folder. It must not contain your phone number.
+resumeFile: Dushyant-Pratap-Singh-Resume.pdf
+
+# Contact form. Create a free form at https://formspree.io and paste its address here,
+# e.g. contactFormUrl: https://formspree.io/f/abcdwxyz
+# While this is empty, visitors see an email button instead of a form.
+contactFormUrl: ""
+
+about:
+  - >-
+    I’m pursuing an **M.S. in Data Science** at the University of North Texas, where I study how
+    well AI systems review code.
+  - >-
+    At UNT System, I built **Power BI dashboards** and automated audit summaries for the
+    compliance team.
+  - >-
+    I’ve also deployed **three AI applications**. Two of them help students study, and one
+    of those runs without an internet connection.
+
+facts:
+  - { label: Graduation, value: May 2027 (expected) }
+  - { label: Current role, value: Graduate Instructional Assistant }
+  - { label: Location, value: "Denton, Texas" }
+  - { label: Next role, value: "Data Science Intern at Freeport-McMoRan · Summer 2027" }
+
+# Must match skill names in skills.yaml
+topTools: [Python, SQL, scikit-learn, LangGraph, LangChain, Power BI, Tableau, AWS]
+
+# The numbers under About. Each one links to the work behind it.
+counters:
+  - { value: 9, label: Power BI dashboards built, source: UNT System, link: "#role-compliance-intern" }
+  - { value: 960, label: LLM reviews evaluated, source: MRM-Bench, link: "#mrm-bench" }
+  - { value: 40, prefix: "~", suffix: "%", label: less manual review time, source: UNT System, link: "#role-compliance-intern" }
+  - { value: 90, prefix: "~", suffix: "%", label: lower AI inference cost, source: EduFlow AI, link: "#project-eduflow" }
