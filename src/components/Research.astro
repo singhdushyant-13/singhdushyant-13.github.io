@@ -27,7 +27,7 @@ const { papers, projects } = content.research;
         <p class="status"><strong>{p.status}</strong> · {p.year} · {p.role}</p>
         <h3>{p.title}</h3>
         <p>{p.venueText} <a href={p.venueUrl} target="_blank" rel="noopener"><em>{p.venue}</em></a> ({p.publisher}). {p.summary}</p>
-        <p class="byline">{p.authors.map((a, i) => <Fragment>{i > 0 && (i === p.authors.length - 1 ? ', & ' : ', ')}{a === p.me ? <strong>{a}</strong> : a}</Fragment>)}{p.otherAuthors && `, ${p.otherAuthors}`}</p>
+        <p class="byline">{p.authors.map((a, i) => <Fragment>{i > 0 && (i === p.authors.length - 1 ? ', & ' : ', ')}{a === p.me ? <strong>{a}</strong> : a}</Fragment>)}</p>
       </article>
     ))}
   </div>

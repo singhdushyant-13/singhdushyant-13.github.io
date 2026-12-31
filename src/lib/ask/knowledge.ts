@@ -120,7 +120,7 @@ export function buildKnowledge(content: Content): Knowledge {
         status: { id: `${paper.id}:status`, text: status, links: [link] },
         when: { id: `${paper.id}:when`, text: `It's a ${paper.year} manuscript. ${status}`, links: [link] },
         where: { id: `${paper.id}:where`, text: status, links: [link] },
-        team: { id: `${paper.id}:team`, text: `I'm the ${paper.role.toLowerCase()}. ${paper.otherAuthors ? `I wrote the manuscript ${paper.otherAuthors}. Their names aren't listed on this site.` : `My co-authors are ${list(others)}`}`, links: [link] },
+        team: { id: `${paper.id}:team`, text: `I'm the ${paper.role.toLowerCase()}. My co-authors are ${list(others)}`, links: [link] },
         link: { id: `${paper.id}:link`, text: paper.copyAnswer, links: [mail, link] },
       },
     });

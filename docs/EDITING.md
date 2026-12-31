@@ -83,8 +83,6 @@ Add events to `content/events.yaml` using the example at the top of that file, a
 | Paper, MRM-Bench and other research | `content/research.yaml` |
 | Skills | `content/skills.yaml` |
 
-The paper's co-authors are acknowledged but not named. When everyone has agreed to be listed, add all the names in order to `authors` in `content/research.yaml`, delete the `otherAuthors` line, and update the résumé PDF.
-
 When your paper's status changes, update the four lines from `status` to `copyAnswer` in `content/research.yaml`, and the matching line in `content/timeline.yaml`.
 
 **Ask Dushyant** searches the same content files as the website. The upcoming role on the homepage and in the suggested questions comes from the first entry with `incoming: true` in `content/experience.yaml`. Its bullet points describe the expected responsibilities in the job posting. After you begin the role, update the flag, dates and description, then revise the related fact in `content/site.yaml` and the entry in `content/timeline.yaml`. List only the tools you actually used.
@@ -93,7 +91,7 @@ The four metrics under About use `link` in `content/site.yaml` to open a project
 
 ## Your resume
 
-Replace `public/Dushyant-Pratap-Singh-Resume.pdf` with a new copy that has **no phone number**, using the same file name. `npm run check` stops with a message if it finds a number.
+Replace `public/Dushyant-Pratap-Singh-Resume.pdf` with the new copy, using the same file name. `npm run check` accepts your own phone number in this one file and stops if it finds any other number, or yours anywhere else. If your number changes, update `approved` in `scripts/privacy-check.mjs`.
 
 ## Contact form
 

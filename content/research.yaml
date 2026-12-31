@@ -8,10 +8,7 @@ papers:
     summary: >-
       The study asks whether a reviewer that correctly rejects code can also explain
       what went wrong.
-    # Only the people who agreed to be named here are listed. "otherAuthors" says that there are more.
-    # Once everyone agrees, list all the names in order and delete the "otherAuthors" line.
-    authors: ["Singh, D. P."]
-    otherAuthors: with two coauthors
+    authors: ["Singh, D. P.", "Ku, C.-H.", "Agarwal, A."]
     me: "Singh, D. P."
     role: First author
     year: 2026

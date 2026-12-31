@@ -66,7 +66,7 @@ const projects = z.array(
 const research = z.object({
   papers: z.array(
     z.object({
-      id: text, title: text, authors: z.array(text).min(1), otherAuthors: optional, me: text, role: text, year: z.number(), status: text, venueText: text, statusAnswer: text, copyAnswer: text,
+      id: text, title: text, authors: z.array(text).min(1), me: text, role: text, year: z.number(), status: text, venueText: text, statusAnswer: text, copyAnswer: text,
       summary: optional, venue: text, publisher: text, venueUrl: z.url(), aliases: words,
     }),
   ),

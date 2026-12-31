@@ -270,8 +270,8 @@ test('Azure sits under Cloud & Infrastructure as expected work', async ({ page }
   await expect(page.locator('#role-freeport')).toContainText('Microsoft Azure');
 });
 
-test('co-authors are acknowledged but not named, and every tool in a case study has a logo', async ({ page }) => {
+test('co-authors are listed in order, and every tool in a case study has a logo', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#research .byline')).toHaveText('Singh, D. P., with two coauthors');
+  await expect(page.locator('#research .byline')).toHaveText('Singh, D. P., Ku, C.-H., & Agarwal, A.');
   expect(await page.locator('dialog .stack > span').evaluateAll((all) => all.filter((s) => !s.querySelector('.icon')).map((s) => s.textContent))).toEqual([]);
 });

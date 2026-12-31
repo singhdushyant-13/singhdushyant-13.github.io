@@ -53,7 +53,7 @@ const cases: Record<string, string> = {
   // Specific facts
   'are you still a student': 'education', 'how many agents does eduflow have': 'fact:eduflow', 'how big is the question bank': 'fact:padhai', 'how many defect families are there': 'fact:mrm-bench',
   'which vector databases have you worked with': 'skill:ChromaDB+Pinecone+Qdrant', 'is EduFlow open source': 'eduflow:code', "what's the R squared of your uber model": 'uber-fare:results', 'nlp experience': 'coursework|fact:ms',
-  'is your research peer reviewed': 'rejection-to-repair|rejection-to-repair:status', 'who wrote the paper with you': 'rejection-to-repair:team|rejection-to-repair', 'do you want a data analyst role': 'availability',
+  'is your research peer reviewed': 'rejection-to-repair|rejection-to-repair:status', 'who wrote the paper with you': 'rejection-to-repair:team|rejection-to-repair', 'who is Agarwal': 'fact:rejection-to-repair', 'do you want a data analyst role': 'availability',
   'do you have AWS certification': 'certifications', 'are you a certified data scientist': 'certifications', 'have you taken any NLP classes': 'coursework', 'what do you specialize in': 'about', 'what was your most recent internship': 'experience',
   'how did you cut eduflow costs': 'fact:eduflow', 'does eduflow connect to gmail': 'fact:eduflow', 'is the portal still online': 'document-portal:link', 'what charts can the toolkit make': 'fact:toolkit', 'has the paper been accepted': 'rejection-to-repair:status',
   'could we set up an interview': 'contact', 'help': 'help', 'what can I ask you': 'help',
@@ -83,10 +83,10 @@ test('Azure is described as expected work, never as finished work', () => {
   assert.deepEqual(knowledge.skills.find((s) => s.name === 'Microsoft Azure')!.used, []);
 });
 
-test('co-authors are acknowledged without being named', () => {
+test('co-authors are named as they are on the résumé', () => {
   const { answer } = ask('Who are the co-authors?');
   assert.match(answer.text, /first author/);
-  assert.match(answer.text, /two coauthors/);
+  assert.match(answer.text, /Ku, C\.-H\. and Agarwal, A\./);
 });
 
 test('remembers what a follow-up question is about', () => {

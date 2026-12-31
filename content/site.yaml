@@ -31,7 +31,8 @@ linkedin: https://linkedin.com/in/dushyant-13-pratap-singh
 github: https://github.com/singhdushyant-13
 location: Denton, Texas
 
-# The public copy of your resume, in the public/ folder. It must not contain your phone number.
+# The public copy of your resume, in the public/ folder. The only phone number
+# it may contain is the approved one. See scripts/privacy-check.mjs.
 resumeFile: Dushyant-Pratap-Singh-Resume.pdf
 
 # Contact form. Create a free form at https://formspree.io and paste its address here,
